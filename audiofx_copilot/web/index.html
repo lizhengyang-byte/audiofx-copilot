@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AudioFX Copilot · 音效链路 AI 工作台</title>
+<style>
+:root{--bg:#f6f7f9;--panel:#fff;--ink:#1c2529;--muted:#64757d;--line:#dde4e7;--accent:#2f6f8f;--accent2:#e8f1f5;
+--timbre:#7b5ea7;--dynamics:#2f7d63;--spatial:#2f6f8f;--pass:#2e7d32;--warn:#ef8f00;--fail:#c62828;--radius:14px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 "Noto Sans CJK SC","PingFang SC",-apple-system,Segoe UI,sans-serif}
+header{padding:26px 28px 20px;background:linear-gradient(135deg,#18313d,#2f6f8f 70%,#4f8aa3);color:#fff}
+header h1{margin:0;font-size:23px;letter-spacing:.5px}
+header p{margin:6px 0 0;opacity:.85;font-size:13px}
+.wrap{max-width:1180px;margin:0 auto;padding:22px 20px 60px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.panel-row{display:grid;grid-template-columns:1.4fr .9fr;gap:16px}
+textarea{width:100%;min-height:92px;border:1px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit;resize:vertical;background:#fcfdfd}
+textarea:focus{outline:2px solid #bfd8e4;border-color:var(--accent)}
+.label{font-size:12px;color:var(--muted);margin:0 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 10px;font-size:12px;cursor:pointer;color:#43555d}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+select,input[type=range]{width:100%}
+button.primary{width:100%;padding:11px;border:0;border-radius:10px;background:var(--accent);color:#fff;font-weight:600;font-size:14px;cursor:pointer}
+button.primary[disabled]{opacity:.55;cursor:wait}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 6px}
+.step{flex:1;min-width:110px;padding:8px 10px;border-radius:9px;background:#eef3f5;color:#6b7c84;font-size:12px;text-align:center;border:1px solid transparent;transition:.25s}
+.step.active{background:#fff;border-color:var(--accent);color:var(--accent);font-weight:600}
+.step.done{background:var(--accent2);color:#255d75}
+#status{margin-top:10px;font-size:12px;color:var(--muted)}
+.results{margin-top:22px;display:none}
+.banner{border-left:4px solid var(--accent);background:#fff;border-radius:12px;padding:14px 16px;margin-bottom:16px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.banner h2{margin:0 0 4px;font-size:17px}
+.banner .metric{display:inline-block;margin:6px 18px 0 0;font-size:12px;color:var(--muted)}
+.banner .metric b{display:block;color:var(--ink);font-size:16px}
+.cand-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+.cand{border:1px solid var(--line);border-radius:14px;background:#fff;padding:14px 14px 12px;display:flex;flex-direction:column;gap:10px}
+.cand.rec{outline:2px solid #bfe3d6;border-color:#88c3ad}
+.cand h3{margin:0;font-size:14px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.cand .id{font-family:ui-monospace,monospace;font-size:11px;color:var(--muted);font-weight:400}
+.badge{font-size:11px;padding:2px 8px;border-radius:999px;background:#eee;color:#555;white-space:nowrap}
+.badge.pass{background:#e5f2e5;color:var(--pass)} .badge.fail{background:#fbe9e7;color:var(--fail)} .badge.warn{background:#fff2dc;color:#a86a00}
+.chain{display:flex;flex-direction:column;gap:3px}
+.node{display:flex;align-items:center;gap:8px;font-size:12px;padding:3px 0;border-bottom:1px dashed #f0f3f4}
+.node:last-child{border-bottom:0}
+.dot{width:7px;height:7px;border-radius:50%;flex:0 0 auto}
+.dot.timbre{background:var(--timbre)} .dot.dynamics{background:var(--dynamics)} .dot.spatial{background:var(--spatial)}
+.node .mid{color:var(--muted);font-family:ui-monospace,monospace;font-size:10px}
+.node .trim{margin-left:auto;font-family:ui-monospace,monospace;font-size:10px;color:#8b6b3d}
+.hr{margin-top:2px}
+.hr .bar{height:5px;border-radius:3px;background:#eef2f4;position:relative;overflow:hidden}
+.hr .bar>i{position:absolute;right:0;top:0;bottom:0;background:linear-gradient(90deg,#9fc6d6,#2f6f8f)}
+.checks{display:flex;flex-wrap:wrap;gap:4px}
+.checks span{font-size:10px;padding:2px 6px;border-radius:5px;background:#f1f4f5;color:#54666d;cursor:help}
+.checks span.pass{background:#e9f5ea;color:#2e7d32} .checks span.fail{background:#fdeaea;color:#c62828} .checks span.warn{background:#fff4e0;color:#a86a00}
+.dims{display:grid;gap:5px;font-size:11px}
+.dim{display:grid;grid-template-columns:82px 1fr 34px;align-items:center;gap:6px;color:var(--muted)}
+.dim .track{height:6px;background:#eef2f4;border-radius:3px;overflow:hidden}
+.dim .track>i{display:block;height:100%;background:linear-gradient(90deg,#8fbfa6,#2f7d63)}
+.audio{width:100%;height:34px}
+.meta{font-size:11px;color:var(--muted);display:flex;justify-content:space-between;gap:6px}
+.tablewrap{overflow:auto;margin-top:18px}
+table{border-collapse:collapse;width:100%;font-size:12px;background:#fff}
+th,td{border-bottom:1px solid var(--line);padding:7px 9px;text-align:left;white-space:nowrap}
+th{background:#f1f5f6;color:#40525a;font-weight:600}
+.lib{margin-top:18px;display:none}
+.lib .row{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px dashed #edf1f2;font-size:12px}
+.lib .row .name{width:120px}
+.lib .row .desc{color:var(--muted);font-size:11px}
+.err{background:#fdeaea;color:#8e2020;border-radius:10px;padding:10px 12px;margin-top:12px;display:none}
+footer{margin-top:34px;color:#8a9aa1;font-size:11px}
+</style>
+</head>
+<body>
+<header>
+  <h1>AudioFX Copilot</h1>
+  <p>音色 · 动态 · 空间 — 模块选择、链路组合、逐级余量预算；<b>先验证信号与功能，再听评</b></p>
+</header>
+
+<div class="wrap">
+  <div class="panel-row">
+    <div class="card">
+      <p class="label">设计意图（自然语言）</p>
+      <textarea id="intent">温暖、人声自然、动态克制，声场稍宽但要保证单声道安全</textarea>
+      <div class="chips" id="presets">
+        <span class="chip">温暖人声 · 糊化但不脏</span>
+        <span class="chip">电影感 · 宽声场 · 有冲击力</span>
+        <span class="chip">播客 · 干净通透 · 低延迟</span>
+        <span class="chip">现场 · 强动态 · 单声道兼容</span>
+      </div>
+      <div class="grid-2">
+        <div>
+          <p class="label">测试信号</p>
+          <select id="stem">
+            <option value="full_mix">full_mix · 完整混音</option>
+            <option value="vocal">vocal · 人声</option>
+            <option value="drums">drums · 鼓组</option>
+            <option value="bass">bass · 贝斯</option>
+            <option value="pad">pad · 铺底</option>
+          </select>
+        </div>
+        <div>
+          <p class="label">时长 <span id="secLabel">4.0s</span></p>
+          <input type="range" id="seconds" min="2" max="10" step="0.5" value="4">
+        </div>
+      </div>
+      <div class="chips" style="margin-top:12px">
+        <label class="chip"><input type="checkbox" id="sim" checked> 模拟听评（演示用，非真人）</label>
+      </div>
+    </div>
+    <div class="card">
+      <p class="label">流程（门控顺序不可跳过）</p>
+      <div class="steps" id="steps">
+        <div class="step">1 意图解析</div>
+        <div class="step">2 链路设计</div>
+        <div class="step">3 余量预算</div>
+        <div class="step">4 客观验证</div>
+        <div class="step">5 听评</div>
+        <div class="step">6 推荐</div>
+      </div>
+      <button class="primary" id="runBtn">生成候选并验证</button>
+      <div id="status">就绪。一次会生成 3–4 个可比候选。</div>
+      <div class="err" id="err"></div>
+      <p class="label" style="margin-top:14px">模块库 / 手动链路</p>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button class="chip" id="libBtn">查看 24 个模块 →</button>
+        <button class="chip" id="customBtn">自定义链路 JSON →</button>
+      </div>
+      <div id="customBox" style="display:none;margin-top:10px">
+        <textarea id="chainJson" style="min-height:150px;font-family:ui-monospace,monospace;font-size:11px"></textarea>
+        <button class="primary" id="evalBtn" style="margin-top:8px">验证自定义链路</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="results" id="results">
+    <div class="banner" id="banner"></div>
+    <div class="cand-grid" id="cands"></div>
+    <div class="tablewrap"><table id="cmp"></table></div>
+  </div>
+
+  <div class="lib card" id="lib"><p class="label" style="font-size:13px">模块库（按方向）</p><div id="libBody"></div></div>
+
+  <footer>AudioFX Copilot v0.1 · 参考 DSP 用于流程验证，不等同商业插件实测；模拟听评仅演示门控流程。</footer>
+</div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const presets = ["温暖、人声自然、动态克制，声场稍宽但要保证单声道安全",
+  "电影感、宽声场、低频有冲击力，允许风格化",
+  "播客、干净通透、低延迟、单声道优先",
+  "现场、强动态、宽声场但必须通过单声道检查"];
+document.querySelectorAll("#presets .chip").forEach((el, i) => el.onclick = () => { $("#intent").value = presets[i]; });
+$("#seconds").oninput = () => $("#secLabel").textContent = (+$("#seconds").value).toFixed(1) + "s";
+
+const AXIS = {timbre: "音色", dynamics: "动态", spatial: "空间"};
+const STATUS = {pass: "通过", warn: "警告", fail: "失败"};
+
+function setStep(i, total) {
+  document.querySelectorAll("#steps .step").forEach((el, idx) => {
+    el.classList.toggle("active", idx === i);
+    el.classList.toggle("done", idx < i);
+  });
+}
+
+$("#runBtn").onclick = async () => {
+  const intent = $("#intent").value.trim();
+  if (!intent) { $("#intent").focus(); return; }
+  $("#runBtn").disabled = true; $("#err").style.display = "none";
+  $("#results").style.display = "none";
+  let step = 0; setStep(0);
+  const timer = setInterval(() => { step = Math.min(step + 1, 3); setStep(step); }, 900);
+  $("#status").textContent = "正在渲染测试信号并做逐级余量预算…";
+  try {
+    const res = await fetch("/api/run", {method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({intent, stem: $("#stem").value, seconds: +$("#seconds").value,
+        simulated_listening: $("#sim").checked})});
+    if (!res.ok) throw new Error(await res.text());
+    const data = await res.json();
+    clearInterval(timer); setStep(3);
+    render(data.session);
+    setTimeout(() => setStep(5), 300);
+    $("#status").textContent = `完成：${data.session.candidates.length} 个候选，报告已生成。`;
+  } catch (e) {
+    clearInterval(timer);
+    $("#err").style.display = "block";
+    $("#err").textContent = "执行失败：" + e.message;
+    $("#status").textContent = "失败，请检查后端日志。";
+  } finally { $("#runBtn").disabled = false; }
+};
+
+function render(session) {
+  const rec = session.candidates.find(c => c.candidate_id === session.recommended);
+  $("#banner").innerHTML = rec ? banner(rec) : `<h2>本轮没有候选通过客观验证</h2>
+    <p style="color:#64757d;margin:6px 0 0">按产品规则，未通过信号/功能验证的链路不进入听评，也不产出推荐。</p>`;
+  const grid = $("#cands"); grid.innerHTML = "";
+  session.candidates.forEach(c => grid.appendChild(card(c, rec && c.candidate_id === rec.candidate_id)));
+  const rows = [["候选", "定位", "验证", "真峰值", "余量", "THD", "延迟", "听评", "结论"]];
+  session.candidates.forEach(c => {
+    const v = c.validation || {}, m = (v.metrics || {}).values || {};
+    rows.push([c.candidate_id, c.chain.name.split("·")[0].trim(), v.passed ? "通过" : "未通过",
+      m.true_peak_db?.toFixed(1) + " dBTP", m.headroom_db?.toFixed(1) + " dB",
+      m.thd_pct?.toFixed(2) + "%", m.latency_ms?.toFixed(1) + " ms",
+      c.perceptual ? c.perceptual.overall.toFixed(2) : "—",
+      c.candidate_id === session.recommended ? "★ 推荐" : ({validated:"待听评",failed:"未达标",listened:"已听评"}[c.status] || c.status)]);
+  });
+  $("#cmp").innerHTML = "<thead><tr>" + rows[0].map(h => `<th>${h}</th>`).join("") + "</tr></thead><tbody>" +
+    rows.slice(1).map(r => "<tr>" + r.map(x => `<td>${x}</td>`).join("") + "</tr>").join("") + "</tbody>";
+  $("#results").style.display = "block";
+  $("#results").scrollIntoView({behavior: "smooth", block: "start"});
+}
+
+function banner(c) {
+  const m = c.validation.metrics.values, p = c.perceptual;
+  return `<h2>推荐：${c.name}</h2>
+    <div><span class="metric">真峰值<b>${m.true_peak_db.toFixed(2)} dBTP</b></span>
+    <span class="metric">有效余量<b>${m.headroom_db.toFixed(1)} dB</b></span>
+    <span class="metric">THD+N<b>${m.thd_pct.toFixed(2)}%</b></span>
+    <span class="metric">延迟<b>${m.latency_ms.toFixed(1)} ms</b></span>
+    <span class="metric">单声道相关<b>${m.stereo_correlation.toFixed(2)}</b></span>
+    ${p ? `<span class="metric">听评<b>${p.overall.toFixed(2)} / 5</b></span>` : ""}</div>
+    <p style="margin:8px 0 0;color:#64757d;font-size:12px">${c.rationale}</p>`;
+}
+
+function card(c, isRec) {
+  const el = document.createElement("div");
+  el.className = "cand" + (isRec ? " rec" : "");
+  const v = c.validation, p = c.perceptual;
+  const plan = c.headroom;
+  const nodes = c.chain.nodes.map(n => {
+    const axis = n.module_id.split(".")[0];
+    const trim = n.trim_db ? `${n.trim_db.toFixed(1)} dB` : "";
+    return `<div class="node"><i class="dot ${axis}"></i><span>${n.module_id}</span>
+      <span class="mid">${Object.entries(n.params).slice(0, 2).map(([k, x]) => k + "=" + (+x).toFixed(2)).join(" · ")}</span>
+      <span class="trim">${trim}</span></div>`;
+  }).join("");
+  const checks = v ? v.checks.map(ch => `<span class="${ch.status}" title="${ch.label}: ${ch.value}${ch.unit} (阈值 ${ch.limit})">${ch.label}</span>`).join("") : "";
+  const dims = p ? p.dimensions.map(d => `<div class="dim"><span>${d.label}</span>
+      <span class="track"><i style="width:${(d.mean / 5) * 100}%"></i></span><span>${d.mean.toFixed(1)}</span></div>`).join("") : "";
+  const audio = (v && v.metrics.meta.preview_path) ? `<audio class="audio" controls preload="none" src="${c.preview_url || ""}"></audio>` : "";
+  el.innerHTML = `<h3><span>${c.chain.name.split("·")[0].trim()}</span>
+      <span class="badge ${v ? (v.passed ? "pass" : "fail") : ""}">${v ? (v.passed ? "客观通过" : "未达标") : "未验证"}</span></h3>
+    <div class="meta"><span class="id">${c.candidate_id}</span><span>${v ? v.metrics.values.true_peak_db.toFixed(1) + " dBTP · " + v.metrics.values.headroom_db.toFixed(1) + " dB 余量" : ""}</span></div>
+    <div class="chain">${nodes}</div>
+    ${plan ? `<div class="hr"><div class="meta"><span>余量预算 · ${plan.risk} risk</span><span>修整 ${plan.total_trim_db.toFixed(1)} dB</span></div>
+      <div class="bar"><i style="width:${Math.min(100, Math.max(0, (plan.reserved_db / 12) * 100))}%"></i></div></div>` : ""}
+    <div class="checks">${checks}</div>
+    ${dims ? `<div class="dims">${dims}</div>` : ""}
+    ${audio}`;
+  return el;
+}
+
+$("#customBtn").onclick = () => {
+  const box = $("#customBox");
+  box.style.display = box.style.display === "block" ? "none" : "block";
+  if (!$("#chainJson").value) {
+    $("#chainJson").value = JSON.stringify({intent: "手动链路：干净人声 + 轻压缩 + 短混响",
+      nodes: [
+        {module_id: "timbre.lowcut", params: {cutoff_hz: 70}},
+        {module_id: "timbre.presence", params: {gain_db: 2}},
+        {module_id: "dynamics.compressor", params: {threshold_db: -18, ratio: 3, makeup_db: 2.5}},
+        {module_id: "dynamics.limiter", params: {ceiling_db: -1.5}},
+        {module_id: "spatial.room", params: {decay_s: 0.6, wet: 0.12}}
+      ]}, null, 2);
+  }
+};
+
+$("#evalBtn").onclick = async () => {
+  let body;
+  try { body = JSON.parse($("#chainJson").value); }
+  catch (e) { $("#err").style.display="block"; $("#err").textContent = "JSON 解析失败：" + e.message; return; }
+  $("#evalBtn").disabled = true; $("#err").style.display = "none";
+  try {
+    const res = await fetch("/api/evaluate", {method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({intent: body.intent || "手动链路验证", stem: $("#stem").value,
+        seconds: +$("#seconds").value, nodes: body.nodes, simulated_listening: $("#sim").checked})});
+    if (!res.ok) throw new Error(await res.text());
+    const data = await res.json();
+    render(data.session);
+    $("#status").textContent = "自定义链路已验证（仍走预算→验证→听评门控）。";
+  } catch (e) {
+    $("#err").style.display="block"; $("#err").textContent = "验证失败：" + e.message;
+  } finally { $("#evalBtn").disabled = false; }
+};
+
+$("#libBtn").onclick = async () => {
+  const box = $("#lib"); if (box.style.display === "block") { box.style.display = "none"; return; }
+  box.style.display = "block";
+  if ($("#libBody").dataset.loaded) return;
+  const res = await fetch("/api/modules"); const data = await res.json();
+  $("#libBody").innerHTML = data.modules.map(m => `<div class="row">
+     <i class="dot ${m.axis}" style="display:inline-block"></i>
+     <span class="name">${m.name}</span><span class="mid" style="color:#8a9aa1;font-size:10px">${m.id}</span>
+     <span class="desc">${m.summary}</span></div>`).join("");
+  $("#libBody").dataset.loaded = "1";
+};
+</script>
+</body>
+</html>

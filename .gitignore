@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+runs/
+*.wav
+!docs/demo/*.md
+!docs/demo/*.html
+.DS_Store
+.idea/
+
+docs/demo/*/run-*/
+
+docs/demo/*/assets/*.svg
+!docs/demo/cinematic-drums/assets/headroom_budget.svg

@@ -1,0 +1,10 @@
+{
+  "intent": "手动搭建：干净人声 + 轻压缩 + 短混响",
+  "nodes": [
+    {"module_id": "timbre.lowcut", "params": {"cutoff_hz": 70, "slope_db_oct": 18}},
+    {"module_id": "timbre.presence", "params": {"gain_db": 2.0, "freq_hz": 3200, "q": 0.9}},
+    {"module_id": "dynamics.compressor", "params": {"threshold_db": -18, "ratio": 3, "attack_ms": 12, "release_ms": 220, "makeup_db": 2.5}},
+    {"module_id": "dynamics.limiter", "params": {"ceiling_db": -1.5, "release_ms": 150, "lookahead_ms": 2}},
+    {"module_id": "spatial.room", "params": {"decay_s": 0.6, "predelay_ms": 12, "damping": 0.5, "wet": 0.12}}
+  ]
+}

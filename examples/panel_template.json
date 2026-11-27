@@ -1,0 +1,17 @@
+{
+  "candidates": {
+    "balanced-1c07f762": {
+      "scores": {
+        "L1": {"timbre_naturalness": 4, "dynamic_expressiveness": 4, "spatial_coherence": 3, "artifact_absence": 5, "usefulness": 4},
+        "L2": {"timbre_naturalness": 4, "dynamic_expressiveness": 3, "spatial_coherence": 3, "artifact_absence": 4, "usefulness": 4},
+        "L3": {"timbre_naturalness": 3, "dynamic_expressiveness": 4, "spatial_coherence": 4, "artifact_absence": 4, "usefulness": 3},
+        "L4": {"timbre_naturalness": 4, "dynamic_expressiveness": 4, "spatial_coherence": 3, "artifact_absence": 4, "usefulness": 4},
+        "L5": {"timbre_naturalness": 4, "dynamic_expressiveness": 3, "spatial_coherence": 3, "artifact_absence": 5, "usefulness": 4},
+        "L6": {"timbre_naturalness": 3, "dynamic_expressiveness": 4, "spatial_coherence": 3, "artifact_absence": 4, "usefulness": 3}
+      },
+      "abx_trials": 16,
+      "abx_correct": 10,
+      "notes": ["盲听，HD600，峰值对齐 -3 dBTP，房间 32 dB(A)"]
+    }
+  }
+}

@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "audiofx-copilot"
+version = "0.1.0"
+description = "AI-assisted audio effect chain design with algorithm-aware head-room budgeting and gated perceptual review"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "AudioFX Copilot contributors"}]
+keywords = ["audio", "effects", "gain-staging", "headroom", "validation", "dsp", "ai-assistant"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Topic :: Multimedia :: Sound/Audio",
+  "License :: OSI Approved :: MIT License",
+]
+dependencies = [
+  "numpy>=1.24",
+  "scipy>=1.10",
+  "matplotlib>=3.7",
+  "fastapi>=0.100",
+  "uvicorn>=0.23",
+  "typer>=0.9",
+  "rich>=13",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "httpx>=0.24"]
+
+[project.scripts]
+audiofx = "audiofx_copilot.cli:app"
+
+[tool.setuptools.packages.find]
+include = ["audiofx_copilot*"]
+
+[tool.setuptools.package-data]
+audiofx_copilot = ["web/*.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

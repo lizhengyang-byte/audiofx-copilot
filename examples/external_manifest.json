@@ -1,0 +1,52 @@
+{
+  "modules": [
+    {
+      "id": "timbre.vendor_eq",
+      "name": "厂商通道EQ",
+      "name_en": "Vendor Channel EQ",
+      "axis": "timbre",
+      "family": "tone-shaping",
+      "summary": "外部注入的钟形EQ，用于演示 manifest 接入。",
+      "params": [
+        {"key": "gain_db", "label": "增益", "minimum": -6, "maximum": 6, "default": 0, "unit": "dB"},
+        {"key": "freq_hz", "label": "频率", "minimum": 200, "maximum": 8000, "default": 1200, "unit": "Hz", "curve": "log"},
+        {"key": "q", "label": "Q", "minimum": 0.3, "maximum": 2.0, "default": 0.8}
+      ],
+      "peak_gain_db": 6.0,
+      "crest_delta_db": 0.0,
+      "noise_floor_db": -110.0,
+      "latency_ms": 0.0,
+      "nonlinear": false,
+      "oversample_required": false,
+      "headroom_credit_db": 0.0,
+      "mono_risk": 0.0,
+      "cpu_cost": 1.0,
+      "dsp": "bell",
+      "tags": ["external", "linear"]
+    },
+    {
+      "id": "dynamics.vendor_limiter",
+      "name": "厂商砖墙限制",
+      "name_en": "Vendor Brickwall Limiter",
+      "axis": "dynamics",
+      "family": "gain-control",
+      "summary": "按厂商手册填写的元数据示例（延迟 1.8 ms，天花板 -1 dBTP）。",
+      "params": [
+        {"key": "ceiling_db", "label": "天花板", "minimum": -6, "maximum": 0, "default": -1, "unit": "dBTP"},
+        {"key": "release_ms", "label": "释放", "minimum": 30, "maximum": 400, "default": 120, "unit": "ms", "curve": "log"},
+        {"key": "lookahead_ms", "label": "前瞻", "minimum": 0.5, "maximum": 4, "default": 1.8, "unit": "ms"}
+      ],
+      "peak_gain_db": 0.0,
+      "crest_delta_db": -1.5,
+      "noise_floor_db": -95.0,
+      "latency_ms": 1.8,
+      "nonlinear": false,
+      "oversample_required": true,
+      "headroom_credit_db": 2.0,
+      "mono_risk": 0.0,
+      "cpu_cost": 1.5,
+      "dsp": "limiter",
+      "tags": ["external", "true-peak"]
+    }
+  ]
+}

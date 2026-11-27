@@ -1,0 +1,8 @@
+numpy>=1.24
+scipy>=1.10
+matplotlib>=3.7
+fastapi>=0.100
+uvicorn>=0.23
+typer>=0.9
+rich>=13
+pytest>=7
