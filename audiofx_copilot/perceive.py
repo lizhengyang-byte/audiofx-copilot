@@ -15,7 +15,8 @@ from typing import Dict, List, Optional
 import numpy as np
 from scipy.stats import binomtest
 
-from .models import Candidate, DimensionScore, GateViolation, PerceptualReport
+from .models import (Candidate, DimensionScore, GateViolation, PerceptualReport,
+                     chain_fingerprint)
 
 DIMENSIONS = [
     ("timbre_naturalness", "音色自然度", False),
@@ -73,11 +74,33 @@ def _mean_ci(values: List[float]) -> tuple[float, float]:
     return mean, float(1.96 * sd / np.sqrt(len(arr)))
 
 
+def _validate_panel(panel: PanelData) -> None:
+    """Reject malformed listening data instead of silently inventing scores."""
+    if not panel.scores:
+        raise ValueError("听评数据为空：至少需要一位听评人")
+    for listener, scores in panel.scores.items():
+        if not scores:
+            raise ValueError(f"听评人 {listener} 没有评分")
+        for key, score in scores.items():
+            if key not in {k for k, _label, _rev in DIMENSIONS}:
+                raise ValueError(f"未知听评维度 {key!r}")
+            if not (1.0 <= float(score) <= 5.0):
+                raise ValueError(f"{listener}/{key} 评分 {score} 超出 1–5")
+    if panel.abx_trials < 0 or panel.abx_correct < 0:
+        raise ValueError("ABX 次数与正确数不能为负")
+    if panel.abx_correct > panel.abx_trials:
+        raise ValueError("ABX 正确数不能大于试验次数")
+
+
 def evaluate(candidate: Candidate, panel: PanelData) -> PerceptualReport:
     if candidate.validation is None:
         raise GateViolation("候选尚未通过客观验证，禁止进入听评")
     if not candidate.validation.passed:
         raise GateViolation("客观验证未达标，必须先调整并复验再听评")
+    if (candidate.validation.chain_fingerprint
+            and candidate.validation.chain_fingerprint != chain_fingerprint(candidate.chain)):
+        raise GateViolation("链路在验证后被修改，旧报告已失效；必须重新验证再听评")
+    _validate_panel(panel)
 
     dims: List[DimensionScore] = []
     for key, label, _reverse in DIMENSIONS:

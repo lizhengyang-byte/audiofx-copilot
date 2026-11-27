@@ -1,6 +1,6 @@
 # AudioFX Copilot · 音效链路 AI 辅助工作台
 
-[![tests](https://img.shields.io/badge/tests-16%20passed-2e7d32)](tests) [![python](https://img.shields.io/badge/python-3.10%2B-3776ab)](pyproject.toml) [![license](https://img.shields.io/badge/license-MIT-546e7a)](LICENSE)
+[![tests](https://img.shields.io/badge/tests-18%20passed-2e7d32)](tests) [![CI](https://github.com/lizhengyang-byte/audiofx-copilot/actions/workflows/ci.yml/badge.svg)](https://github.com/lizhengyang-byte/audiofx-copilot/actions/workflows/ci.yml) [![python](https://img.shields.io/badge/python-3.10%2B-3776ab)](pyproject.toml) [![license](https://img.shields.io/badge/license-MIT-546e7a)](LICENSE)
 
 > 输入一句创作意图，工具在 **音色 / 动态 / 空间** 三个方向里选模块、组链路、配参数；
 > 先按算法特性逐级预留信号余量，再生成可比候选，**先验证信号与功能，达标后才做听感评价**，
@@ -13,10 +13,10 @@ AudioFX Copilot 是一个面向混音/母带/播客/现场扩声的**链路设�
 - **24 个参考音效模块**，三方向各 8 个，全部带算法元数据（静态增益、峰均比影响、噪声底、延迟、非线性、单声道风险）。
 - **逐级余量预算**：按模块算法特性（而不是一个全局 makeup）在每一级预留 head-room，非线性级额外下压。
 - **可比候选**：同一意图、同一测试信号生成 3–4 个方案，并做**真峰值对齐**，避免"谁更响谁赢"。
-- **验证门**：真峰值/削波/余量/底噪/延迟/失真/单声道/频段增益先过关，**未通过不允许听评**（代码级 `GateViolation`）。
+- **验证门**：真峰值/削波/余量/底噪/延迟/失真/单声道/频段增益先过关，**未通过不允许听评**（代码级 `GateViolation`）；报告还绑定链路指纹，验证后改参数会导致报告失效。
 - **听评协议**：五维评分 + ABX，支持导入真实听评 JSON；内置模拟面板仅用于演示与 CI，并强制标注。
 - **调整复验闭环**：失败项映射为参数动作（降驱动、收湿声、限宽、加低频锚定……），改完必须重新测量。
-- **交付物**：CLI、FastAPI 单页工作台、Markdown/HTML 报告（含余量瀑布、验证矩阵、听感雷达）、WAV 预览。
+- **交付物**：CLI、FastAPI 单页工作台、Markdown/HTML 报告（含余量预算、验证矩阵、听感雷达、电平对照）、WAV 预览。
 
 English abstract: *AudioFX Copilot turns a natural-language mixing intent into comparable effect chains across timbre, dynamics and spatial axes. It budgets head-room from each algorithm's declared behaviour, validates the rendered signal and function first, and only then runs a gated perceptual review; failures trigger measurable parameter repairs and re-validation.*
 
@@ -53,7 +53,7 @@ runs/
 │   └── session.json               # 全量结构化结果
 ├── report.md
 ├── report.html
-└── assets/*.png
+└── assets/*.svg
 ```
 
 ## 演示报告（已提交）
@@ -61,7 +61,9 @@ runs/
 - [电影感鼓组 · 宽声场且有冲击力](docs/demo/cinematic-drums/report.md)（HTML 可离线打开）
 - [温暖人声 · 动态克制且单声道安全](docs/demo/warm-vocal/report.md)
 - [播客 · 干净通透且低延迟](docs/demo/podcast-lowlatency/report.md)
-- 报告包含：意图特征、候选对比、逐级余量预算、验证矩阵、听感结果、调整轨迹；GitHub 版只保留一张图表，完整图表由 `scripts/build_demo.py` 生成。
+- 报告包含：意图特征、候选对比、逐级余量预算、验证矩阵、听感结果、调整轨迹。每套报告均附四张 SVG 图表（余量预算、验证矩阵、听感雷达、电平对照），可直接在 GitHub 查看。
+
+项目文档（飞书）：https://my.feishu.cn/docx/MpkMdSnU3oOLpBxYvsScAqbCnye
 
 ## 一条命令看闭环
 
@@ -106,6 +108,8 @@ for each stage:
 | 功能 | 三方向覆盖、全旁通直通一致性（≤ -80 dB 残差） |
 | 信号 | 真峰值 ≤ -1 dBTP、采样峰值 ≤ -0.5 dBFS、零削波、有效余量 ≥ 2 dB、底噪绝对电平 ≤ -45 dBFS、延迟 ≤ 40 ms |
 | 质量代理 | 1 kHz 正弦 THD+N ≤ 3%、单声道相关度/叠加电平、峰均比保留、分频段增益 ≤ +9 dB |
+
+`ValidationReport` 同时记录链路指纹（节点顺序、模块、参数、旁通、trim 与 `post_gain_db` 的摘要）。听评前会重新计算指纹，二者不一致直接抛 `GateViolation`：验证过的链路不能被悄悄改参数后复用旧报告。
 
 ### 3. 候选必须可比
 
@@ -187,7 +191,7 @@ audiofx_copilot/
 ├── pipeline.py    # 设计→预算→验证→校准→修正→听评→推荐
 ├── report.py      # Markdown/HTML + 图表
 ├── cli.py / api.py / web/index.html
-tests/             # 16 项核心测试
+tests/             # 18 项核心测试
 docs/              # 架构、模块、余量、评估协议、API、演示报告
 examples/          # 快速上手、外部模块 manifest、听评模板
 scripts/build_demo.py
@@ -196,10 +200,12 @@ scripts/build_demo.py
 ## 可复现性
 
 ```bash
-pytest -q                      # 16 passed
-python scripts/build_demo.py   # 生成 docs/demo/* 报告与图表
-pytest -q                      # 16 passed
+pytest -q                      # 18 passed
+python scripts/build_demo.py   # 生成 docs/demo/* 报告与四类图表
+pytest -q                      # 18 passed
 ```
+
+GitHub Actions 在 Python 3.10 / 3.11 / 3.12 上跑测试，并单独重建设演示报告，检查三份 Markdown 与验证矩阵图表是否生成。
 
 ## 限制与边界
 

@@ -19,7 +19,7 @@ from scipy import signal as sp_signal
 
 from .dsp import EPS, _apply_sos, render_chain, to_stereo
 from .headroom import plan_headroom
-from .models import Chain, MetricSet, ValidationCheck, ValidationReport
+from .models import Chain, MetricSet, ValidationCheck, ValidationReport, chain_fingerprint
 from .signals import silence_tail, sine
 
 
@@ -276,7 +276,8 @@ def validate(chain: Chain, registry, x_in: np.ndarray, sr: int,
     passed = all(c.status != "fail" for c in checks if c.critical) and not any(
         c.status == "fail" for c in checks)
     return ValidationReport(candidate_id=candidate_id, passed=passed, checks=checks,
-                            metrics=metrics, iteration=iteration)
+                            metrics=metrics, iteration=iteration,
+                            chain_fingerprint=chain_fingerprint(chain))
 
 
 def quick_render(chain: Chain, registry, x: np.ndarray, sr: int, plan=None) -> np.ndarray:

@@ -6,6 +6,8 @@ and the markdown report all speak the same language.
 
 from __future__ import annotations
 
+import hashlib
+import json
 from dataclasses import asdict, dataclass, field
 from typing import Any, Dict, List, Optional
 
@@ -174,6 +176,7 @@ class ValidationReport:
     metrics: MetricSet
     render_seconds: float = 0.0
     iteration: int = 0
+    chain_fingerprint: str = ""
 
     def failures(self) -> List[ValidationCheck]:
         return [c for c in self.checks if c.status == "fail"]
@@ -183,7 +186,8 @@ class ValidationReport:
                 "checks": [c.to_dict() for c in self.checks],
                 "metrics": self.metrics.to_dict(),
                 "render_seconds": self.render_seconds,
-                "iteration": self.iteration}
+                "iteration": self.iteration,
+                "chain_fingerprint": self.chain_fingerprint}
 
 
 @dataclass
@@ -265,3 +269,27 @@ class Candidate:
 class GateViolation(RuntimeError):
     """Raised when a candidate is asked for listening scores before passing
     objective validation.  Product rule: 先验证，再听评."""
+
+
+def chain_fingerprint(chain: Chain) -> str:
+    """Stable digest of the exact chain state that was measured.
+
+    A validation report only describes the signal it actually rendered.  If a
+    node parameter, bypass flag or trim changes afterwards, the report must be
+    treated as stale; otherwise a user could validate one chain and listen to
+    another.
+    """
+    payload = {
+        "post_gain_db": round(float(chain.post_gain_db), 4),
+        "nodes": [
+            {
+                "module_id": n.module_id,
+                "params": {k: round(float(v), 4) for k, v in sorted(n.params.items())},
+                "bypass": bool(n.bypass),
+                "trim_db": round(float(n.trim_db), 4),
+            }
+            for n in chain.nodes
+        ],
+    }
+    raw = json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:16]

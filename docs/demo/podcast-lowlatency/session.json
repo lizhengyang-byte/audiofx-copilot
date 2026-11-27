@@ -1,0 +1,2093 @@
+{
+  "intent": "播客、干净、通透、低延迟、单声道优先",
+  "profile": {
+    "text": "播客、干净、通透、低延迟、单声道优先",
+    "traits": {
+      "naturalness": 0.7,
+      "brightness": 0.3,
+      "color": -0.2,
+      "podcast": 1.0,
+      "mono_safe": 1.0,
+      "dynamics": 0.5,
+      "low_latency": 1.0,
+      "warmth": 0.2,
+      "space": 0.4,
+      "width": 0.5,
+      "loudness": 0.4,
+      "transient": 0.3,
+      "vocal": 0.0
+    },
+    "summary": "意图特征：brightness=0.30, color=-0.20, dynamics=0.50, loudness=0.40, low_latency=1.00, mono_safe=1.00, naturalness=0.70, podcast=1.00, space=0.40, transient=0.30, vocal=0.00, warmth=0.20, width=0.50"
+  },
+  "stem": "vocal",
+  "source_peak_dbfs": -8.66,
+  "stamp": "20261127-215630",
+  "seconds": 3.0,
+  "simulated": true,
+  "recommended": "safe-056ca32a",
+  "log": [
+    "意图解析：意图特征：brightness=0.30, color=-0.20, dynamics=0.50, loudness=0.40, low_latency=1.00, mono_safe=1.00, naturalness=0.70, podcast=1.00, space=0.40, transient=0.30, vocal=0.00, warmth=0.20, width=0.50",
+    "测试信号：vocal 3.0s，源峰值 -8.66 dBFS",
+    "生成候选 4 个（同一意图、同一测试信号）",
+    "[safe-056ca32a] 客观验证通过，余量 +5.8 dB，真峰值 -3.0 dBTP，调整 1 轮",
+    "[balanced-3689faca] 客观验证通过，余量 +2.2 dB，真峰值 -3.0 dBTP，调整 1 轮",
+    "[expressive-559c0ce2] 客观验证未通过，余量 +3.6 dB，真峰值 -3.0 dBTP，调整 6 轮",
+    "[expressive-559c0ce2] 未达标的检查项：spectrum",
+    "[mono-b24cf3d9] 客观验证通过，余量 +1.0 dB，真峰值 -3.0 dBTP，调整 1 轮",
+    "[safe-056ca32a] 听评总分 4.32（模拟听评，ABX 62%）",
+    "[balanced-3689faca] 听评总分 4.30（模拟听评，ABX 62%）",
+    "[mono-b24cf3d9] 听评总分 4.24（模拟听评，ABX 62%）",
+    "推荐 safe-056ca32a：总分 4.32，余量 3.0 dB，THD 0.00%"
+  ],
+  "candidates": [
+    {
+      "candidate_id": "safe-056ca32a",
+      "name": "保守保真｜dynamics / spatial / timbre",
+      "intent": "播客、干净、通透、低延迟、单声道优先",
+      "chain": {
+        "name": "保守保真 · 播客、干净、通透、低延迟、单声道优先",
+        "intent": "播客、干净、通透、低延迟、单声道优先",
+        "post_gain_db": 0.71,
+        "nodes": [
+          {
+            "uid": "t1",
+            "module_id": "timbre.tilt",
+            "params": {
+              "tilt_db": 0.93,
+              "pivot_hz": 700
+            },
+            "bypass": false,
+            "trim_db": 0.0,
+            "note": ""
+          },
+          {
+            "uid": "t2",
+            "module_id": "timbre.lowcut",
+            "params": {
+              "cutoff_hz": 60,
+              "slope_db_oct": 18
+            },
+            "bypass": false,
+            "trim_db": 0.0,
+            "note": ""
+          },
+          {
+            "uid": "t3",
+            "module_id": "timbre.presence",
+            "params": {
+              "gain_db": 1.97,
+              "freq_hz": 3500,
+              "q": 0.9
+            },
+            "bypass": false,
+            "trim_db": 0.0,
+            "note": ""
+          },
+          {
+            "uid": "t4",
+            "module_id": "timbre.body",
+            "params": {
+              "gain_db": 0.44,
+              "freq_hz": 240,
+              "q": 1.1
+            },
+            "bypass": false,
+            "trim_db": 0.0,
+            "note": ""
+          },
+          {
+            "uid": "d1",
+            "module_id": "dynamics.parallel",
+            "params": {
+              "threshold_db": -28.0,
+              "ratio": 4.0,
+              "blend": 0.2,
+              "makeup_db": 5.0
+            },
+            "bypass": false,
+            "trim_db": 0.0,
+            "note": ""
+          },
+          {
+            "uid": "d3",
+            "module_id": "dynamics.limiter",
+            "params": {
+              "ceiling_db": -1.0,
+              "release_ms": 120.0,
+              "lookahead_ms": 1.0
+            },
+            "bypass": false,
+            "trim_db": 0.0,
+            "note": ""
+          },
+          {
+            "uid": "s1",
+            "module_id": "spatial.monobass",
+            "params": {
+              "freq_hz": 140,
+              "slope_db_oct": 12
+            },
+            "bypass": false,
+            "trim_db": 0.0,
+            "note": ""
+          },
+          {
+            "uid": "s2",
+            "module_id": "spatial.width",
+            "params": {
+              "width": 1.0,
+              "mono_below_hz": 140
+            },
+            "bypass": false,
+            "trim_db": 0.0,
+            "note": ""
+          },
+          {
+            "uid": "s4",
+            "module_id": "spatial.depth",
+            "params": {
+              "distance_m": 1.0,
+              "mix": 0.12,
+              "lowpass_hz": 14000
+            },
+            "bypass": false,
+            "trim_db": 0.0,
+            "note": ""
+          }
+        ]
+      },
+      "headroom": {
+        "target_headroom_db": 3.0,
+        "reserved_db": 5.77,
+        "source_peak_dbfs": -8.66,
+        "predicted_peak_dbfs": -5.77,
+        "total_trim_db": 0.0,
+        "stages": [
+          {
+            "node_uid": "t1",
+            "module_id": "timbre.tilt",
+            "stage_gain_db": 0.47,
+            "trim_db": 0.0,
+            "cumulative_gain_db": 0.47,
+            "conservative_peak_db": -8.19,
+            "reserved_db": 8.19,
+            "rationale": "整体倾斜EQ：静态增益 +0.5 dB"
+          },
+          {
+            "node_uid": "t2",
+            "module_id": "timbre.lowcut",
+            "stage_gain_db": 0.0,
+            "trim_db": 0.0,
+            "cumulative_gain_db": 0.47,
+            "conservative_peak_db": -9.99,
+            "reserved_db": 9.99,
+            "rationale": "低频切除：峰值回收 1.8 dB"
+          },
+          {
+            "node_uid": "t3",
+            "module_id": "timbre.presence",
+            "stage_gain_db": 1.97,
+            "trim_db": 0.0,
+            "cumulative_gain_db": 2.44,
+            "conservative_peak_db": -7.72,
+            "reserved_db": 7.72,
+            "rationale": "临场感提升：静态增益 +2.0 dB，峰均比 +0.3 dB"
+          },
+          {
+            "node_uid": "t4",
+            "module_id": "timbre.body",
+            "stage_gain_db": 0.44,
+            "trim_db": 0.0,
+            "cumulative_gain_db": 2.88,
+            "conservative_peak_db": -7.28,
+            "reserved_db": 7.28,
+            "rationale": "腔体共鸣：静态增益 +0.4 dB"
+          },
+          {
+            "node_uid": "d1",
+            "module_id": "dynamics.parallel",
+            "stage_gain_db": 1.0,
+            "trim_db": 0.0,
+            "cumulative_gain_db": 3.88,
+            "conservative_peak_db": -6.28,
+            "reserved_db": 6.28,
+            "rationale": "并行压缩：静态增益 +1.0 dB，峰均比 -1.2 dB"
+          },
+          {
+            "node_uid": "d3",
+            "module_id": "dynamics.limiter",
+            "stage_gain_db": 0.0,
+            "trim_db": 0.0,
+            "cumulative_gain_db": 3.88,
+            "conservative_peak_db": -6.28,
+            "reserved_db": 6.28,
+            "rationale": "真峰值限制器：峰均比 -1.5 dB"
+          },
+          {
+            "node_uid": "s1",
+            "module_id": "spatial.monobass",
+            "stage_gain_db": 0.0,
+            "trim_db": 0.0,
+            "cumulative_gain_db": 3.88,
+            "conservative_peak_db": -6.68,
+            "reserved_db": 6.68,
+            "rationale": "低频单声道锚定：峰均比 -0.3 dB，峰值回收 0.4 dB"
+          },
+          {
+            "node_uid": "s2",
+            "module_id": "spatial.width",
+            "stage_gain_db": 0.0,
+            "trim_db": 0.0,
+            "cumulative_gain_db": 3.88,
+            "conservative_peak_db": -6.68,
+            "reserved_db": 6.68,
+            "rationale": "中侧扩展：峰均比 -0.2 dB"
+          },
+          {
+            "node_uid": "s4",
+            "module_id": "spatial.depth",
+            "stage_gain_db": 0.0,
+            "trim_db": 0.0,
+            "cumulative_gain_db": 3.88,
+            "conservative_peak_db": -6.48,
+            "reserved_db": 6.48,
+            "rationale": "距离空气吸收：峰均比 +0.2 dB"
+          }
+        ],
+        "risk": "low",
+        "notes": []
+      },
+      "validation": {
+        "candidate_id": "safe-056ca32a",
+        "passed": true,
+        "checks": [
+          {
+            "key": "functional_axes",
+            "label": "三方向覆盖（音色/动态/空间）",
+            "status": "pass",
+            "value": 1.0,
+            "limit": 1.0,
+            "unit": "bool",
+            "detail": "链路覆盖三方向",
+            "critical": true
+          },
+          {
+            "key": "functional_bypass",
+            "label": "旁通直通一致性",
+            "status": "pass",
+            "value": -240.0,
+            "limit": -80.0,
+            "unit": "dB",
+            "detail": "全旁通与输入的残差",
+            "critical": false
+          },
+          {
+            "key": "true_peak",
+            "label": "真峰值",
+            "status": "pass",
+            "value": -3.0,
+            "limit": -1.0,
+            "unit": "dBTP",
+            "detail": "风险：超限会被平台再压或硬削",
+            "critical": true
+          },
+          {
+            "key": "sample_peak",
+            "label": "采样峰值",
+            "status": "pass",
+            "value": -3.0,
+            "limit": -0.5,
+            "unit": "dBFS",
+            "detail": "风险：采样点逼近满刻度",
+            "critical": true
+          },
+          {
+            "key": "clipping",
+            "label": "削波采样数",
+            "status": "pass",
+            "value": 0.0,
+            "limit": 0,
+            "unit": "samples",
+            "detail": "风险：硬削波不可逆",
+            "critical": true
+          },
+          {
+            "key": "headroom",
+            "label": "有效余量",
+            "status": "pass",
+            "value": 3.0,
+            "limit": 2.0,
+            "unit": "dB",
+            "detail": "风险：后续母带/编码无空间",
+            "critical": true
+          },
+          {
+            "key": "noise_floor",
+            "label": "底噪绝对电平",
+            "status": "pass",
+            "value": -240.0,
+            "limit": -45.0,
+            "unit": "dBFS",
+            "detail": "风险：混响/饱和/增益级自噪",
+            "critical": true
+          },
+          {
+            "key": "noise_increase",
+            "label": "底噪增量",
+            "status": "pass",
+            "value": 0.0,
+            "limit": 6.0,
+            "unit": "dB",
+            "detail": "风险：相对输入噪声恶化",
+            "critical": false
+          },
+          {
+            "key": "latency",
+            "label": "链路延迟",
+            "status": "pass",
+            "value": 5.77,
+            "limit": 40.0,
+            "unit": "ms",
+            "detail": "风险：影响同步与现场可用性",
+            "critical": true
+          },
+          {
+            "key": "distortion",
+            "label": "非线性失真 (THD+N)",
+            "status": "pass",
+            "value": 0.0,
+            "limit": 3.0,
+            "unit": "%",
+            "detail": "1 kHz 正弦探针；时变模块会抬高读数",
+            "critical": true
+          },
+          {
+            "key": "mono_compat",
+            "label": "单声道兼容性",
+            "status": "pass",
+            "value": 1.0,
+            "limit": 0.3,
+            "unit": "corr",
+            "detail": "单声道叠加电平变化 -0.12 dB",
+            "critical": true
+          },
+          {
+            "key": "crest",
+            "label": "峰均比保留",
+            "status": "pass",
+            "value": -2.86,
+            "limit": 6.0,
+            "unit": "dB",
+            "detail": "风险：动态被压平",
+            "critical": false
+          },
+          {
+            "key": "spectrum",
+            "label": "分频段增益上限",
+            "status": "pass",
+            "value": 4.19,
+            "limit": 9.0,
+            "unit": "dB",
+            "detail": "风险：频段失衡",
+            "critical": false
+          }
+        ],
+        "metrics": {
+          "values": {
+            "true_peak_db": -3.0,
+            "sample_peak_db": -3.0,
+            "clipping_samples": 0,
+            "headroom_db": 3.0,
+            "noise_floor_out_db": -240.0,
+            "noise_floor_in_db": -240.0,
+            "noise_floor_increase_db": 0.0,
+            "latency_ms": 5.77,
+            "thd_pct": 0.0,
+            "stereo_correlation": 1.0,
+            "mono_sum_delta_db": -0.12,
+            "crest_in_db": 11.51,
+            "crest_out_db": 14.37,
+            "lufs_in": -16.42,
+            "lufs_out": -13.72,
+            "max_band_gain_db": 4.19,
+            "rms_out_db": -17.37
+          },
+          "meta": {
+            "sample_rate": 48000,
+            "source_duration_s": 3.0,
+            "preview_path": "/home/user/Doubao/chats/38456871010494722/audiofx-copilot/docs/demo/podcast-lowlatency/run-20261127-215630/safe-056ca32a.wav",
+            "axes": [
+              "dynamics",
+              "spatial",
+              "timbre"
+            ],
+            "headroom_plan_risk": "low"
+          }
+        },
+        "render_seconds": 1.42,
+        "iteration": 0,
+        "chain_fingerprint": "2bdfe3c7f30169db"
+      },
+      "perceptual": {
+        "candidate_id": "safe-056ca32a",
+        "dimensions": [
+          {
+            "key": "timbre_naturalness",
+            "label": "音色自然度",
+            "mean": 3.6,
+            "ci95": 0.23,
+            "comments": ""
+          },
+          {
+            "key": "dynamic_expressiveness",
+            "label": "动态表现力",
+            "mean": 4.7,
+            "ci95": 0.21,
+            "comments": ""
+          },
+          {
+            "key": "spatial_coherence",
+            "label": "空间一致性",
+            "mean": 4.27,
+            "ci95": 0.21,
+            "comments": ""
+          },
+          {
+            "key": "artifact_absence",
+            "label": "瑕疵抑制",
+            "mean": 4.77,
+            "ci95": 0.16,
+            "comments": ""
+          },
+          {
+            "key": "usefulness",
+            "label": "制作可用性",
+            "mean": 4.28,
+            "ci95": 0.27,
+            "comments": ""
+          }
+        ],
+        "overall": 4.32,
+        "preference_rank": 1,
+        "abx_accuracy": 0.625,
+        "abx_pvalue": 0.2272,
+        "flagged": [],
+        "notes": [
+          "模拟听评数据：仅用于演示流程，正式结论需替换为真实听评"
+        ]
+      },
+      "score": 26,
+      "status": "recommended",
+      "adjustments": [
+        {
+          "iteration": 0,
+          "trigger": [
+            "loudness_match"
+          ],
+          "actions": [
+            {
+              "node": "__calibration__",
+              "module": "chain.post_gain_db",
+              "param": "post_gain_db",
+              "before": 0.0,
+              "after": 0.71
+            }
+          ],
+          "before": {
+            "true_peak_db": -3.71
+          },
+          "after": {
+            "true_peak_db": -3.0
+          }
+        }
+      ],
+      "rationale": "以线性音色修正 + 并行压缩为主，尽量不改变原始动态与相位关系。 余量规划：总修整 +0.0 dB，预计峰值 -6.5 dBFS，风险等级 low。"
+    },
+    {
+      "candidate_id": "balanced-3689faca",
+      "name": "平衡推荐｜dynamics / spatial / timbre",
+      "intent": "播客、干净、通透、低延迟、单声道优先",
+      "chain": {
+        "name": "平衡推荐 · 播客、干净、通透、低延迟、单声道优先",
+        "intent": "播客、干净、通透、低延迟、单声道优先",
+        "post_gain_db": 2.81,
+        "nodes": [
+          {
+            "uid": "t1",
+            "module_id": "timbre.tilt",
+            "params": {
+              "tilt_db": 0.93,
+              "pivot_hz": 700
+            },
+            "bypass": false,
+            "trim_db": 0.0,
+            "note": ""
+          },
+          {
+            "uid": "t2",
+            "module_id": "timbre.lowcut",
+            "params": {
+              "cutoff_hz": 60,
+              "slope_db_oct": 18
+            },
+            "bypass": false,
+            "trim_db": 0.0,
+            "note": ""
+          },
+          {
+            "uid": "t3",
+            "module_id": "timbre.presence",
+            "params": {
+              "gain_db": 1.97,
+              "freq_hz": 3500,
+              "q": 0.9
+            },
+            "bypass": false,
+            "trim_db": 0.0,
+            "note": ""
+          },
+          {
+            "uid": "t4",
+            "module_id": "timbre.body",
+            "params": {
+              "gain_db": 0.44,
+              "freq_hz": 240,
+              "q": 1.1
+            },
+            "bypass": false,
+            "trim_db": 0.0,
+            "note": ""
+          },
+          {
+            "uid": "d1",
+            "module_id": "dynamics.compressor",
+            "params": {
+              "threshold_db": -20.0,
+              "ratio": 3.0,
+              "attack_ms": 10.0,
+              "release_ms": 180.0,
+              "makeup_db": 2.5,
+              "knee_db": 8.0
+            },
+            "bypass": false,
+            "trim_db": 0.0,
+            "note": ""
+          },
+          {
+            "uid": "d3",
+            "module_id": "dynamics.limiter",
+            "params": {
+              "ceiling_db": -1.0,
+              "release_ms": 120.0,
+              "lookahead_ms": 1.0
+            },
+            "bypass": false,
+            "trim_db": 0.0,
+            "note": ""
+          },
+          {
+            "uid": "s1",
+            "module_id": "spatial.monobass",
+            "params": {
+              "freq_hz": 140,
+              "slope_db_oct": 12
+            },
+            "bypass": false,
+            "trim_db": 0.0,
+            "note": ""
+          },
+          {
+            "uid": "s2",
+            "module_id": "spatial.width",
+            "params": {
+              "width": 1.0,
+              "mono_below_hz": 140
+            },
+            "bypass": false,
+            "trim_db": 0.0,
+            "note": ""
+          },
+          {
+            "uid": "s4",
+            "module_id": "spatial.depth",
+            "params": {
+              "distance_m": 1.0,
+              "mix": 0.12,
+              "lowpass_hz": 14000
+            },
+            "bypass": false,
+            "trim_db": 0.0,
+            "note": ""
+          }
+        ]
+      },
+      "headroom": {
+        "target_headroom_db": 3.0,
+        "reserved_db": 2.17,
+        "source_peak_dbfs": -8.66,
+        "predicted_peak_dbfs": -2.17,
+        "total_trim_db": 0.0,
+        "stages": [
+          {
+            "node_uid": "t1",
+            "module_id": "timbre.tilt",
+            "stage_gain_db": 0.47,
+            "trim_db": 0.0,
+            "cumulative_gain_db": 0.47,
+            "conservative_peak_db": -8.19,
+            "reserved_db": 8.19,
+            "rationale": "整体倾斜EQ：静态增益 +0.5 dB"
+          },
+          {
+            "node_uid": "t2",
+            "module_id": "timbre.lowcut",
+            "stage_gain_db": 0.0,
+            "trim_db": 0.0,
+            "cumulative_gain_db": 0.47,
+            "conservative_peak_db": -9.99,
+            "reserved_db": 9.99,
+            "rationale": "低频切除：峰值回收 1.8 dB"
+          },
+          {
+            "node_uid": "t3",
+            "module_id": "timbre.presence",
+            "stage_gain_db": 1.97,
+            "trim_db": 0.0,
+            "cumulative_gain_db": 2.44,
+            "conservative_peak_db": -7.72,
+            "reserved_db": 7.72,
+            "rationale": "临场感提升：静态增益 +2.0 dB，峰均比 +0.3 dB"
+          },
+          {
+            "node_uid": "t4",
+            "module_id": "timbre.body",
+            "stage_gain_db": 0.44,
+            "trim_db": 0.0,
+            "cumulative_gain_db": 2.88,
+            "conservative_peak_db": -7.28,
+            "reserved_db": 7.28,
+            "rationale": "腔体共鸣：静态增益 +0.4 dB"
+          },
+          {
+            "node_uid": "d1",
+            "module_id": "dynamics.compressor",
+            "stage_gain_db": 2.5,
+            "trim_db": 0.0,
+            "cumulative_gain_db": 5.38,
+            "conservative_peak_db": -4.78,
+            "reserved_db": 4.78,
+            "rationale": "母线压缩：静态增益 +2.5 dB，峰均比 -2.0 dB"
+          },
+          {
+            "node_uid": "d3",
+            "module_id": "dynamics.limiter",
+            "stage_gain_db": 0.0,
+            "trim_db": 0.0,
+            "cumulative_gain_db": 5.38,
+            "conservative_peak_db": -4.78,
+            "reserved_db": 4.78,
+            "rationale": "真峰值限制器：峰均比 -1.5 dB"
+          },
+          {
+            "node_uid": "s1",
+            "module_id": "spatial.monobass",
+            "stage_gain_db": 0.0,
+            "trim_db": 0.0,
+            "cumulative_gain_db": 5.38,
+            "conservative_peak_db": -5.18,
+            "reserved_db": 5.18,
+            "rationale": "低频单声道锚定：峰均比 -0.3 dB，峰值回收 0.4 dB"
+          },
+          {
+            "node_uid": "s2",
+            "module_id": "spatial.width",
+            "stage_gain_db": 0.0,
+            "trim_db": 0.0,
+            "cumulative_gain_db": 5.38,
+            "conservative_peak_db": -5.18,
+            "reserved_db": 5.18,
+            "rationale": "中侧扩展：峰均比 -0.2 dB"
+          },
+          {
+            "node_uid": "s4",
+            "module_id": "spatial.depth",
+            "stage_gain_db": 0.0,
+            "trim_db": 0.0,
+            "cumulative_gain_db": 5.38,
+            "conservative_peak_db": -4.98,
+            "reserved_db": 4.98,
+            "rationale": "距离空气吸收：峰均比 +0.2 dB"
+          }
+        ],
+        "risk": "medium",
+        "notes": []
+      },
+      "validation": {
+        "candidate_id": "balanced-3689faca",
+        "passed": true,
+        "checks": [
+          {
+            "key": "functional_axes",
+            "label": "三方向覆盖（音色/动态/空间）",
+            "status": "pass",
+            "value": 1.0,
+            "limit": 1.0,
+            "unit": "bool",
+            "detail": "链路覆盖三方向",
+            "critical": true
+          },
+          {
+            "key": "functional_bypass",
+            "label": "旁通直通一致性",
+            "status": "pass",
+            "value": -240.0,
+            "limit": -80.0,
+            "unit": "dB",
+            "detail": "全旁通与输入的残差",
+            "critical": false
+          },
+          {
+            "key": "true_peak",
+            "label": "真峰值",
+            "status": "pass",
+            "value": -3.0,
+            "limit": -1.0,
+            "unit": "dBTP",
+            "detail": "风险：超限会被平台再压或硬削",
+            "critical": true
+          },
+          {
+            "key": "sample_peak",
+            "label": "采样峰值",
+            "status": "pass",
+            "value": -3.0,
+            "limit": -0.5,
+            "unit": "dBFS",
+            "detail": "风险：采样点逼近满刻度",
+            "critical": true
+          },
+          {
+            "key": "clipping",
+            "label": "削波采样数",
+            "status": "pass",
+            "value": 0.0,
+            "limit": 0,
+            "unit": "samples",
+            "detail": "风险：硬削波不可逆",
+            "critical": true
+          },
+          {
+            "key": "headroom",
+            "label": "有效余量",
+            "status": "pass",
+            "value": 3.0,
+            "limit": 2.0,
+            "unit": "dB",
+            "detail": "风险：后续母带/编码无空间",
+            "critical": true
+          },
+          {
+            "key": "noise_floor",
+            "label": "底噪绝对电平",
+            "status": "pass",
+            "value": -240.0,
+            "limit": -45.0,
+            "unit": "dBFS",
+            "detail": "风险：混响/饱和/增益级自噪",
+            "critical": true
+          },
+          {
+            "key": "noise_increase",
+            "label": "底噪增量",
+            "status": "pass",
+            "value": 0.0,
+            "limit": 6.0,
+            "unit": "dB",
+            "detail": "风险：相对输入噪声恶化",
+            "critical": false
+          },
+          {
+            "key": "latency",
+            "label": "链路延迟",
+            "status": "pass",
+            "value": 5.77,
+            "limit": 40.0,
+            "unit": "ms",
+            "detail": "风险：影响同步与现场可用性",
+            "critical": true
+          },
+          {
+            "key": "distortion",
+            "label": "非线性失真 (THD+N)",
+            "status": "pass",
+            "value": 0.0,
+            "limit": 3.0,
+            "unit": "%",
+            "detail": "1 kHz 正弦探针；时变模块会抬高读数",
+            "critical": true
+          },
+          {
+            "key": "mono_compat",
+            "label": "单声道兼容性",
+            "status": "pass",
+            "value": 1.0,
+            "limit": 0.3,
+            "unit": "corr",
+            "detail": "单声道叠加电平变化 -0.11 dB",
+            "critical": true
+          },
+          {
+            "key": "crest",
+            "label": "峰均比保留",
+            "status": "pass",
+            "value": -2.25,
+            "limit": 6.0,
+            "unit": "dB",
+            "detail": "风险：动态被压平",
+            "critical": false
+          },
+          {
+            "key": "spectrum",
+            "label": "分频段增益上限",
+            "status": "pass",
+            "value": 4.73,
+            "limit": 9.0,
+            "unit": "dB",
+            "detail": "风险：频段失衡",
+            "critical": false
+          }
+        ],
+        "metrics": {
+          "values": {
+            "true_peak_db": -3.0,
+            "sample_peak_db": -3.0,
+            "clipping_samples": 0,
+            "headroom_db": 3.0,
+            "noise_floor_out_db": -240.0,
+            "noise_floor_in_db": -240.0,
+            "noise_floor_increase_db": 0.0,
+            "latency_ms": 5.77,
+            "thd_pct": 0.0,
+            "stereo_correlation": 1.0,
+            "mono_sum_delta_db": -0.11,
+            "crest_in_db": 11.51,
+            "crest_out_db": 13.76,
+            "lufs_in": -16.42,
+            "lufs_out": -13.43,
+            "max_band_gain_db": 4.73,
+            "rms_out_db": -16.76
+          },
+          "meta": {
+            "sample_rate": 48000,
+            "source_duration_s": 3.0,
+            "preview_path": "/home/user/Doubao/chats/38456871010494722/audiofx-copilot/docs/demo/podcast-lowlatency/run-20261127-215630/balanced-3689faca.wav",
+            "axes": [
+              "dynamics",
+              "spatial",
+              "timbre"
+            ],
+            "headroom_plan_risk": "medium"
+          }
+        },
+        "render_seconds": 1.415,
+        "iteration": 0,
+        "chain_fingerprint": "39d29b97e836130a"
+      },
+      "perceptual": {
+        "candidate_id": "balanced-3689faca",
+        "dimensions": [
+          {
+            "key": "timbre_naturalness",
+            "label": "音色自然度",
+            "mean": 3.88,
+            "ci95": 0.36,
+            "comments": ""
+          },
+          {
+            "key": "dynamic_expressiveness",
+            "label": "动态表现力",
+            "mean": 4.75,
+            "ci95": 0.3,
+            "comments": ""
+          },
+          {
+            "key": "spatial_coherence",
+            "label": "空间一致性",
+            "mean": 3.83,
+            "ci95": 0.31,
+            "comments": ""
+          },
+          {
+            "key": "artifact_absence",
+            "label": "瑕疵抑制",
+            "mean": 4.7,
+            "ci95": 0.25,
+            "comments": ""
+          },
+          {
+            "key": "usefulness",
+            "label": "制作可用性",
+            "mean": 4.33,
+            "ci95": 0.28,
+            "comments": ""
+          }
+        ],
+        "overall": 4.3,
+        "preference_rank": 2,
+        "abx_accuracy": 0.625,
+        "abx_pvalue": 0.2272,
+        "flagged": [],
+        "notes": [
+          "模拟听评数据：仅用于演示流程，正式结论需替换为真实听评"
+        ]
+      },
+      "score": 26,
+      "status": "listened",
+      "adjustments": [
+        {
+          "iteration": 0,
+          "trigger": [
+            "loudness_match"
+          ],
+          "actions": [
+            {
+              "node": "__calibration__",
+              "module": "chain.post_gain_db",
+              "param": "post_gain_db",
+              "before": 0.0,
+              "after": 2.81
+            }
+          ],
+          "before": {
+            "true_peak_db": -5.81
+          },
+          "after": {
+            "true_peak_db": -3.0
+          }
+        }
+      ],
+      "rationale": "线性塑形叠加轻度饱和与压缩，兼顾质感与可控性，适合大多数交付场景。 余量规划：总修整 +0.0 dB，预计峰值 -5.0 dBFS，风险等级 low。"
+    },
+    {
+      "candidate_id": "expressive-559c0ce2",
+      "name": "表现力优先｜dynamics / spatial / timbre",
+      "intent": "播客、干净、通透、低延迟、单声道优先",
+      "chain": {
+        "name": "表现力优先 · 播客、干净、通透、低延迟、单声道优先",
+        "intent": "播客、干净、通透、低延迟、单声道优先",
+        "post_gain_db": 0.87,
+        "nodes": [
+          {
+            "uid": "t1",
+            "module_id": "timbre.tilt",
+            "params": {
+              "tilt_db": 1.93,
+              "pivot_hz": 700
+            },
+            "bypass": false,
+            "trim_db": 0.0,
+            "note": ""
+          },
+          {
+            "uid": "t2",
+            "module_id": "timbre.lowcut",
+            "params": {
+              "cutoff_hz": 60,
+              "slope_db_oct": 18
+            },
+            "bypass": false,
+            "trim_db": 0.0,
+            "note": ""
+          },
+          {
+            "uid": "t3",
+            "module_id": "timbre.presence",
+            "params": {
+              "gain_db": 0.0,
+              "freq_hz": 3500,
+              "q": 0.9
+            },
+            "bypass": false,
+            "trim_db": 0.0,
+            "note": ""
+          },
+          {
+            "uid": "t4",
+            "module_id": "timbre.body",
+            "params": {
+              "gain_db": 0.0,
+              "freq_hz": 240,
+              "q": 1.1
+            },
+            "bypass": false,
+            "trim_db": 0.0,
+            "note": ""
+          },
+          {
+            "uid": "t5",
+            "module_id": "timbre.exciter",
+            "params": {
+              "amount": 39.2,
+              "band_hz": 4000
+            },
+            "bypass": false,
+            "trim_db": 0.0,
+            "note": ""
+          },
+          {
+            "uid": "d1",
+            "module_id": "dynamics.multiband",
+            "params": {
+              "low_ratio": 3.0,
+              "mid_ratio": 2.2,
+              "high_ratio": 2.0,
+              "threshold_db": -22.0,
+              "makeup_db": 2.0
+            },
+            "bypass": false,
+            "trim_db": 0.0,
+            "note": ""
+          },
+          {
+            "uid": "d3",
+            "module_id": "dynamics.limiter",
+            "params": {
+              "ceiling_db": -1.0,
+              "release_ms": 120.0,
+              "lookahead_ms": 1.0
+            },
+            "bypass": false,
+            "trim_db": 0.0,
+            "note": ""
+          },
+          {
+            "uid": "s1",
+            "module_id": "spatial.monobass",
+            "params": {
+              "freq_hz": 140,
+              "slope_db_oct": 12
+            },
+            "bypass": false,
+            "trim_db": 0.0,
+            "note": ""
+          },
+          {
+            "uid": "s2",
+            "module_id": "spatial.width",
+            "params": {
+              "width": 1.0,
+              "mono_below_hz": 140
+            },
+            "bypass": false,
+            "trim_db": 0.0,
+            "note": ""
+          },
+          {
+            "uid": "s4",
+            "module_id": "spatial.depth",
+            "params": {
+              "distance_m": 1.0,
+              "mix": 0.12,
+              "lowpass_hz": 14000
+            },
+            "bypass": false,
+            "trim_db": 0.0,
+            "note": ""
+          }
+        ]
+      },
+      "headroom": {
+        "target_headroom_db": 3.0,
+        "reserved_db": 3.65,
+        "source_peak_dbfs": -8.66,
+        "predicted_peak_dbfs": -3.65,
+        "total_trim_db": 0.0,
+        "stages": [
+          {
+            "node_uid": "t1",
+            "module_id": "timbre.tilt",
+            "stage_gain_db": 0.96,
+            "trim_db": 0.0,
+            "cumulative_gain_db": 0.96,
+            "conservative_peak_db": -7.69,
+            "reserved_db": 7.69,
+            "rationale": "整体倾斜EQ：静态增益 +1.0 dB"
+          },
+          {
+            "node_uid": "t2",
+            "module_id": "timbre.lowcut",
+            "stage_gain_db": 0.0,
+            "trim_db": 0.0,
+            "cumulative_gain_db": 0.96,
+            "conservative_peak_db": -9.49,
+            "reserved_db": 9.49,
+            "rationale": "低频切除：峰值回收 1.8 dB"
+          },
+          {
+            "node_uid": "t3",
+            "module_id": "timbre.presence",
+            "stage_gain_db": 0.0,
+            "trim_db": 0.0,
+            "cumulative_gain_db": 0.96,
+            "conservative_peak_db": -9.19,
+            "reserved_db": 9.19,
+            "rationale": "临场感提升：峰均比 +0.3 dB"
+          },
+          {
+            "node_uid": "t4",
+            "module_id": "timbre.body",
+            "stage_gain_db": 0.0,
+            "trim_db": 0.0,
+            "cumulative_gain_db": 0.96,
+            "conservative_peak_db": -9.19,
+            "reserved_db": 9.19,
+            "rationale": "腔体共鸣：不改变电平结构，仅需常规余量"
+          },
+          {
+            "node_uid": "t5",
+            "module_id": "timbre.exciter",
+            "stage_gain_db": 0.78,
+            "trim_db": 0.0,
+            "cumulative_gain_db": 1.75,
+            "conservative_peak_db": -6.32,
+            "reserved_db": 6.32,
+            "rationale": "谐波激励：静态增益 +0.8 dB，峰均比 +0.6 dB，非线性额外 1.5 dB"
+          },
+          {
+            "node_uid": "d1",
+            "module_id": "dynamics.multiband",
+            "stage_gain_db": 2.0,
+            "trim_db": 0.0,
+            "cumulative_gain_db": 3.75,
+            "conservative_peak_db": -4.32,
+            "reserved_db": 4.32,
+            "rationale": "三频段压缩：静态增益 +2.0 dB，峰均比 -1.8 dB"
+          },
+          {
+            "node_uid": "d3",
+            "module_id": "dynamics.limiter",
+            "stage_gain_db": 0.0,
+            "trim_db": 0.0,
+            "cumulative_gain_db": 3.75,
+            "conservative_peak_db": -4.32,
+            "reserved_db": 4.32,
+            "rationale": "真峰值限制器：峰均比 -1.5 dB"
+          },
+          {
+            "node_uid": "s1",
+            "module_id": "spatial.monobass",
+            "stage_gain_db": 0.0,
+            "trim_db": 0.0,
+            "cumulative_gain_db": 3.75,
+            "conservative_peak_db": -4.72,
+            "reserved_db": 4.72,
+            "rationale": "低频单声道锚定：峰均比 -0.3 dB，峰值回收 0.4 dB"
+          },
+          {
+            "node_uid": "s2",
+            "module_id": "spatial.width",
+            "stage_gain_db": 0.0,
+            "trim_db": 0.0,
+            "cumulative_gain_db": 3.75,
+            "conservative_peak_db": -4.72,
+            "reserved_db": 4.72,
+            "rationale": "中侧扩展：峰均比 -0.2 dB"
+          },
+          {
+            "node_uid": "s4",
+            "module_id": "spatial.depth",
+            "stage_gain_db": 0.0,
+            "trim_db": 0.0,
+            "cumulative_gain_db": 3.75,
+            "conservative_peak_db": -4.52,
+            "reserved_db": 4.52,
+            "rationale": "距离空气吸收：峰均比 +0.2 dB"
+          }
+        ],
+        "risk": "low",
+        "notes": []
+      },
+      "validation": {
+        "candidate_id": "expressive-559c0ce2",
+        "passed": false,
+        "checks": [
+          {
+            "key": "functional_axes",
+            "label": "三方向覆盖（音色/动态/空间）",
+            "status": "pass",
+            "value": 1.0,
+            "limit": 1.0,
+            "unit": "bool",
+            "detail": "链路覆盖三方向",
+            "critical": true
+          },
+          {
+            "key": "functional_bypass",
+            "label": "旁通直通一致性",
+            "status": "pass",
+            "value": -240.0,
+            "limit": -80.0,
+            "unit": "dB",
+            "detail": "全旁通与输入的残差",
+            "critical": false
+          },
+          {
+            "key": "true_peak",
+            "label": "真峰值",
+            "status": "pass",
+            "value": -3.0,
+            "limit": -1.0,
+            "unit": "dBTP",
+            "detail": "风险：超限会被平台再压或硬削",
+            "critical": true
+          },
+          {
+            "key": "sample_peak",
+            "label": "采样峰值",
+            "status": "pass",
+            "value": -3.01,
+            "limit": -0.5,
+            "unit": "dBFS",
+            "detail": "风险：采样点逼近满刻度",
+            "critical": true
+          },
+          {
+            "key": "clipping",
+            "label": "削波采样数",
+            "status": "pass",
+            "value": 0.0,
+            "limit": 0,
+            "unit": "samples",
+            "detail": "风险：硬削波不可逆",
+            "critical": true
+          },
+          {
+            "key": "headroom",
+            "label": "有效余量",
+            "status": "pass",
+            "value": 3.0,
+            "limit": 2.0,
+            "unit": "dB",
+            "detail": "风险：后续母带/编码无空间",
+            "critical": true
+          },
+          {
+            "key": "noise_floor",
+            "label": "底噪绝对电平",
+            "status": "pass",
+            "value": -239.99,
+            "limit": -45.0,
+            "unit": "dBFS",
+            "detail": "风险：混响/饱和/增益级自噪",
+            "critical": true
+          },
+          {
+            "key": "noise_increase",
+            "label": "底噪增量",
+            "status": "pass",
+            "value": 0.0,
+            "limit": 6.0,
+            "unit": "dB",
+            "detail": "风险：相对输入噪声恶化",
+            "critical": false
+          },
+          {
+            "key": "latency",
+            "label": "链路延迟",
+            "status": "pass",
+            "value": 6.65,
+            "limit": 40.0,
+            "unit": "ms",
+            "detail": "风险：影响同步与现场可用性",
+            "critical": true
+          },
+          {
+            "key": "distortion",
+            "label": "非线性失真 (THD+N)",
+            "status": "pass",
+            "value": 0.001,
+            "limit": 3.0,
+            "unit": "%",
+            "detail": "1 kHz 正弦探针；时变模块会抬高读数",
+            "critical": true
+          },
+          {
+            "key": "mono_compat",
+            "label": "单声道兼容性",
+            "status": "pass",
+            "value": 1.0,
+            "limit": 0.3,
+            "unit": "corr",
+            "detail": "单声道叠加电平变化 -0.08 dB",
+            "critical": true
+          },
+          {
+            "key": "crest",
+            "label": "峰均比保留",
+            "status": "pass",
+            "value": -4.09,
+            "limit": 6.0,
+            "unit": "dB",
+            "detail": "风险：动态被压平",
+            "critical": false
+          },
+          {
+            "key": "spectrum",
+            "label": "分频段增益上限",
+            "status": "fail",
+            "value": 9.58,
+            "limit": 9.0,
+            "unit": "dB",
+            "detail": "风险：频段失衡",
+            "critical": false
+          }
+        ],
+        "metrics": {
+          "values": {
+            "true_peak_db": -3.0,
+            "sample_peak_db": -3.01,
+            "clipping_samples": 0,
+            "headroom_db": 3.0,
+            "noise_floor_out_db": -239.99,
+            "noise_floor_in_db": -240.0,
+            "noise_floor_increase_db": 0.0,
+            "latency_ms": 6.65,
+            "thd_pct": 0.001,
+            "stereo_correlation": 1.0,
+            "mono_sum_delta_db": -0.08,
+            "crest_in_db": 11.51,
+            "crest_out_db": 15.6,
+            "lufs_in": -16.42,
+            "lufs_out": -15.31,
+            "max_band_gain_db": 9.58,
+            "rms_out_db": -18.61
+          },
+          "meta": {
+            "sample_rate": 48000,
+            "source_duration_s": 3.0,
+            "preview_path": "",
+            "axes": [
+              "dynamics",
+              "spatial",
+              "timbre"
+            ],
+            "headroom_plan_risk": "low"
+          }
+        },
+        "render_seconds": 7.914,
+        "iteration": 0,
+        "chain_fingerprint": "8deddf430fc96b30"
+      },
+      "perceptual": null,
+      "score": 26,
+      "status": "failed",
+      "adjustments": [
+        {
+          "iteration": 0,
+          "trigger": [
+            "loudness_match"
+          ],
+          "actions": [
+            {
+              "node": "__calibration__",
+              "module": "chain.post_gain_db",
+              "param": "post_gain_db",
+              "before": 0.0,
+              "after": 0.24
+            }
+          ],
+          "before": {
+            "true_peak_db": -3.24
+          },
+          "after": {
+            "true_peak_db": -3.0
+          }
+        },
+        {
+          "iteration": 1,
+          "trigger": [
+            "spectrum"
+          ],
+          "actions": [
+            {
+              "node": "t4",
+              "module": "timbre.body",
+              "param": "gain_db",
+              "before": 0.44,
+              "after": 0.0
+            },
+            {
+              "node": "t3",
+              "module": "timbre.presence",
+              "param": "gain_db",
+              "before": 1.97,
+              "after": 1.17
+            }
+          ],
+          "before": {
+            "functional_axes": 1.0,
+            "functional_bypass": -240.0,
+            "true_peak": -2.98,
+            "sample_peak": -2.99,
+            "clipping": 0.0,
+            "headroom": 2.98,
+            "noise_floor": -239.99,
+            "noise_increase": 0.0,
+            "latency": 6.65,
+            "distortion": 0.001,
+            "mono_compat": 1.0,
+            "crest": -4.52,
+            "spectrum": 10.48
+          },
+          "after": {
+            "functional_axes": 1.0,
+            "functional_bypass": -240.0,
+            "true_peak": -3.0,
+            "sample_peak": -3.01,
+            "clipping": 0.0,
+            "headroom": 3.0,
+            "noise_floor": -239.99,
+            "noise_increase": 0.0,
+            "latency": 6.65,
+            "distortion": 0.001,
+            "mono_compat": 1.0,
+            "crest": -4.48,
+            "spectrum": 10.13
+          }
+        },
+        {
+          "iteration": 0,
+          "trigger": [
+            "loudness_match"
+          ],
+          "actions": [
+            {
+              "node": "__calibration__",
+              "module": "chain.post_gain_db",
+              "param": "post_gain_db",
+              "before": 0.24,
+              "after": 0.52
+            }
+          ],
+          "before": {
+            "true_peak_db": -3.28
+          },
+          "after": {
+            "true_peak_db": -3.0
+          }
+        },
+        {
+          "iteration": 1,
+          "trigger": [
+            "spectrum"
+          ],
+          "actions": [
+            {
+              "node": "t3",
+              "module": "timbre.presence",
+              "param": "gain_db",
+              "before": 1.17,
+              "after": 0.37
+            }
+          ],
+          "before": {
+            "functional_axes": 1.0,
+            "functional_bypass": -240.0,
+            "true_peak": -3.0,
+            "sample_peak": -3.01,
+            "clipping": 0.0,
+            "headroom": 3.0,
+            "noise_floor": -239.99,
+            "noise_increase": 0.0,
+            "latency": 6.65,
+            "distortion": 0.001,
+            "mono_compat": 1.0,
+            "crest": -4.48,
+            "spectrum": 10.13
+          },
+          "after": {
+            "functional_axes": 1.0,
+            "functional_bypass": -240.0,
+            "true_peak": -3.0,
+            "sample_peak": -3.01,
+            "clipping": 0.0,
+            "headroom": 3.0,
+            "noise_floor": -239.99,
+            "noise_increase": 0.0,
+            "latency": 6.65,
+            "distortion": 0.001,
+            "mono_compat": 1.0,
+            "crest": -4.23,
+            "spectrum": 9.79
+          }
+        },
+        {
+          "iteration": 0,
+          "trigger": [
+            "loudness_match"
+          ],
+          "actions": [
+            {
+              "node": "__calibration__",
+              "module": "chain.post_gain_db",
+              "param": "post_gain_db",
+              "before": 0.52,
+              "after": 0.87
+            }
+          ],
+          "before": {
+            "true_peak_db": -3.35
+          },
+          "after": {
+            "true_peak_db": -3.0
+          }
+        },
+        {
+          "iteration": 1,
+          "trigger": [
+            "spectrum"
+          ],
+          "actions": [
+            {
+              "node": "t3",
+              "module": "timbre.presence",
+              "param": "gain_db",
+              "before": 0.37,
+              "after": 0.0
+            }
+          ],
+          "before": {
+            "functional_axes": 1.0,
+            "functional_bypass": -240.0,
+            "true_peak": -3.0,
+            "sample_peak": -3.01,
+            "clipping": 0.0,
+            "headroom": 3.0,
+            "noise_floor": -239.99,
+            "noise_increase": 0.0,
+            "latency": 6.65,
+            "distortion": 0.001,
+            "mono_compat": 1.0,
+            "crest": -4.23,
+            "spectrum": 9.79
+          },
+          "after": {
+            "functional_axes": 1.0,
+            "functional_bypass": -240.0,
+            "true_peak": -3.0,
+            "sample_peak": -3.01,
+            "clipping": 0.0,
+            "headroom": 3.0,
+            "noise_floor": -239.99,
+            "noise_increase": 0.0,
+            "latency": 6.65,
+            "distortion": 0.001,
+            "mono_compat": 1.0,
+            "crest": -4.09,
+            "spectrum": 9.58
+          }
+        }
+      ],
+      "rationale": "加大驱动与空间占比，追求风格化表达；非线性与单声道风险较高，需重点复验。 余量规划：总修整 -2.1 dB，预计峰值 -4.2 dBFS，风险等级 low。"
+    },
+    {
+      "candidate_id": "mono-b24cf3d9",
+      "name": "单声道安全｜dynamics / spatial / timbre",
+      "intent": "播客、干净、通透、低延迟、单声道优先",
+      "chain": {
+        "name": "单声道安全 · 播客、干净、通透、低延迟、单声道优先",
+        "intent": "播客、干净、通透、低延迟、单声道优先",
+        "post_gain_db": 7.81,
+        "nodes": [
+          {
+            "uid": "t1",
+            "module_id": "timbre.tilt",
+            "params": {
+              "tilt_db": 0.93,
+              "pivot_hz": 700
+            },
+            "bypass": false,
+            "trim_db": 0.0,
+            "note": ""
+          },
+          {
+            "uid": "t2",
+            "module_id": "timbre.lowcut",
+            "params": {
+              "cutoff_hz": 60,
+              "slope_db_oct": 18
+            },
+            "bypass": false,
+            "trim_db": 0.0,
+            "note": ""
+          },
+          {
+            "uid": "t3",
+            "module_id": "timbre.presence",
+            "params": {
+              "gain_db": 1.97,
+              "freq_hz": 3500,
+              "q": 0.9
+            },
+            "bypass": false,
+            "trim_db": 0.0,
+            "note": ""
+          },
+          {
+            "uid": "t4",
+            "module_id": "timbre.body",
+            "params": {
+              "gain_db": 0.44,
+              "freq_hz": 240,
+              "q": 1.1
+            },
+            "bypass": false,
+            "trim_db": 0.0,
+            "note": ""
+          },
+          {
+            "uid": "d1",
+            "module_id": "dynamics.compressor",
+            "params": {
+              "threshold_db": -20.0,
+              "ratio": 3.0,
+              "attack_ms": 10.0,
+              "release_ms": 180.0,
+              "makeup_db": 2.5,
+              "knee_db": 8.0
+            },
+            "bypass": false,
+            "trim_db": 0.0,
+            "note": ""
+          },
+          {
+            "uid": "d2",
+            "module_id": "dynamics.duck",
+            "params": {
+              "depth_db": -5.0,
+              "release_ms": 350.0,
+              "trigger_hz": 220.0
+            },
+            "bypass": false,
+            "trim_db": 0.0,
+            "note": ""
+          },
+          {
+            "uid": "d3",
+            "module_id": "dynamics.limiter",
+            "params": {
+              "ceiling_db": -1.0,
+              "release_ms": 120.0,
+              "lookahead_ms": 1.0
+            },
+            "bypass": false,
+            "trim_db": 0.0,
+            "note": ""
+          },
+          {
+            "uid": "s1",
+            "module_id": "spatial.monobass",
+            "params": {
+              "freq_hz": 140,
+              "slope_db_oct": 12
+            },
+            "bypass": false,
+            "trim_db": 0.0,
+            "note": ""
+          },
+          {
+            "uid": "s2",
+            "module_id": "spatial.width",
+            "params": {
+              "width": 1.0,
+              "mono_below_hz": 140
+            },
+            "bypass": false,
+            "trim_db": 0.0,
+            "note": ""
+          },
+          {
+            "uid": "s4",
+            "module_id": "spatial.depth",
+            "params": {
+              "distance_m": 1.0,
+              "mix": 0.12,
+              "lowpass_hz": 14000
+            },
+            "bypass": false,
+            "trim_db": 0.0,
+            "note": ""
+          }
+        ]
+      },
+      "headroom": {
+        "target_headroom_db": 3.0,
+        "reserved_db": 1.0,
+        "source_peak_dbfs": -8.66,
+        "predicted_peak_dbfs": -1.0,
+        "total_trim_db": -4.13,
+        "stages": [
+          {
+            "node_uid": "__global__",
+            "module_id": "master.trim",
+            "stage_gain_db": 0.0,
+            "trim_db": -4.13,
+            "cumulative_gain_db": -4.13,
+            "conservative_peak_db": -1.0,
+            "reserved_db": 1.0,
+            "rationale": "整链仍超天花板 4.1 dB，在链路入口追加总修整"
+          },
+          {
+            "node_uid": "t1",
+            "module_id": "timbre.tilt",
+            "stage_gain_db": 0.47,
+            "trim_db": 0.0,
+            "cumulative_gain_db": 0.47,
+            "conservative_peak_db": -8.19,
+            "reserved_db": 8.19,
+            "rationale": "整体倾斜EQ：静态增益 +0.5 dB"
+          },
+          {
+            "node_uid": "t2",
+            "module_id": "timbre.lowcut",
+            "stage_gain_db": 0.0,
+            "trim_db": 0.0,
+            "cumulative_gain_db": 0.47,
+            "conservative_peak_db": -9.99,
+            "reserved_db": 9.99,
+            "rationale": "低频切除：峰值回收 1.8 dB"
+          },
+          {
+            "node_uid": "t3",
+            "module_id": "timbre.presence",
+            "stage_gain_db": 1.97,
+            "trim_db": 0.0,
+            "cumulative_gain_db": 2.44,
+            "conservative_peak_db": -7.72,
+            "reserved_db": 7.72,
+            "rationale": "临场感提升：静态增益 +2.0 dB，峰均比 +0.3 dB"
+          },
+          {
+            "node_uid": "t4",
+            "module_id": "timbre.body",
+            "stage_gain_db": 0.44,
+            "trim_db": 0.0,
+            "cumulative_gain_db": 2.88,
+            "conservative_peak_db": -7.28,
+            "reserved_db": 7.28,
+            "rationale": "腔体共鸣：静态增益 +0.4 dB"
+          },
+          {
+            "node_uid": "d1",
+            "module_id": "dynamics.compressor",
+            "stage_gain_db": 2.5,
+            "trim_db": 0.0,
+            "cumulative_gain_db": 5.38,
+            "conservative_peak_db": -4.78,
+            "reserved_db": 4.78,
+            "rationale": "母线压缩：静态增益 +2.5 dB，峰均比 -2.0 dB"
+          },
+          {
+            "node_uid": "d2",
+            "module_id": "dynamics.duck",
+            "stage_gain_db": 0.0,
+            "trim_db": 0.0,
+            "cumulative_gain_db": 5.38,
+            "conservative_peak_db": -4.48,
+            "reserved_db": 4.48,
+            "rationale": "侧链闪避：峰均比 +0.6 dB，峰值回收 0.3 dB"
+          },
+          {
+            "node_uid": "d3",
+            "module_id": "dynamics.limiter",
+            "stage_gain_db": 0.0,
+            "trim_db": 0.0,
+            "cumulative_gain_db": 5.38,
+            "conservative_peak_db": -4.48,
+            "reserved_db": 4.48,
+            "rationale": "真峰值限制器：峰均比 -1.5 dB"
+          },
+          {
+            "node_uid": "s1",
+            "module_id": "spatial.monobass",
+            "stage_gain_db": 0.0,
+            "trim_db": 0.0,
+            "cumulative_gain_db": 5.38,
+            "conservative_peak_db": -4.88,
+            "reserved_db": 4.88,
+            "rationale": "低频单声道锚定：峰均比 -0.3 dB，峰值回收 0.4 dB"
+          },
+          {
+            "node_uid": "s2",
+            "module_id": "spatial.width",
+            "stage_gain_db": 0.0,
+            "trim_db": 0.0,
+            "cumulative_gain_db": 5.38,
+            "conservative_peak_db": -4.88,
+            "reserved_db": 4.88,
+            "rationale": "中侧扩展：峰均比 -0.2 dB"
+          },
+          {
+            "node_uid": "s4",
+            "module_id": "spatial.depth",
+            "stage_gain_db": 0.0,
+            "trim_db": 0.0,
+            "cumulative_gain_db": 5.38,
+            "conservative_peak_db": -4.68,
+            "reserved_db": 4.68,
+            "rationale": "距离空气吸收：峰均比 +0.2 dB"
+          }
+        ],
+        "risk": "medium",
+        "notes": [
+          "全局入口追加修整，保证真峰值不超过天花板"
+        ]
+      },
+      "validation": {
+        "candidate_id": "mono-b24cf3d9",
+        "passed": true,
+        "checks": [
+          {
+            "key": "functional_axes",
+            "label": "三方向覆盖（音色/动态/空间）",
+            "status": "pass",
+            "value": 1.0,
+            "limit": 1.0,
+            "unit": "bool",
+            "detail": "链路覆盖三方向",
+            "critical": true
+          },
+          {
+            "key": "functional_bypass",
+            "label": "旁通直通一致性",
+            "status": "pass",
+            "value": -240.0,
+            "limit": -80.0,
+            "unit": "dB",
+            "detail": "全旁通与输入的残差",
+            "critical": false
+          },
+          {
+            "key": "true_peak",
+            "label": "真峰值",
+            "status": "pass",
+            "value": -3.0,
+            "limit": -1.0,
+            "unit": "dBTP",
+            "detail": "风险：超限会被平台再压或硬削",
+            "critical": true
+          },
+          {
+            "key": "sample_peak",
+            "label": "采样峰值",
+            "status": "pass",
+            "value": -3.0,
+            "limit": -0.5,
+            "unit": "dBFS",
+            "detail": "风险：采样点逼近满刻度",
+            "critical": true
+          },
+          {
+            "key": "clipping",
+            "label": "削波采样数",
+            "status": "pass",
+            "value": 0.0,
+            "limit": 0,
+            "unit": "samples",
+            "detail": "风险：硬削波不可逆",
+            "critical": true
+          },
+          {
+            "key": "headroom",
+            "label": "有效余量",
+            "status": "pass",
+            "value": 3.0,
+            "limit": 2.0,
+            "unit": "dB",
+            "detail": "风险：后续母带/编码无空间",
+            "critical": true
+          },
+          {
+            "key": "noise_floor",
+            "label": "底噪绝对电平",
+            "status": "pass",
+            "value": -240.0,
+            "limit": -45.0,
+            "unit": "dBFS",
+            "detail": "风险：混响/饱和/增益级自噪",
+            "critical": true
+          },
+          {
+            "key": "noise_increase",
+            "label": "底噪增量",
+            "status": "pass",
+            "value": 0.0,
+            "limit": 6.0,
+            "unit": "dB",
+            "detail": "风险：相对输入噪声恶化",
+            "critical": false
+          },
+          {
+            "key": "latency",
+            "label": "链路延迟",
+            "status": "pass",
+            "value": 0.85,
+            "limit": 40.0,
+            "unit": "ms",
+            "detail": "风险：影响同步与现场可用性",
+            "critical": true
+          },
+          {
+            "key": "distortion",
+            "label": "非线性失真 (THD+N)",
+            "status": "pass",
+            "value": 0.004,
+            "limit": 3.0,
+            "unit": "%",
+            "detail": "1 kHz 正弦探针；时变模块会抬高读数",
+            "critical": true
+          },
+          {
+            "key": "mono_compat",
+            "label": "单声道兼容性",
+            "status": "pass",
+            "value": 1.0,
+            "limit": 0.3,
+            "unit": "corr",
+            "detail": "单声道叠加电平变化 -0.11 dB",
+            "critical": true
+          },
+          {
+            "key": "crest",
+            "label": "峰均比保留",
+            "status": "pass",
+            "value": -2.13,
+            "limit": 6.0,
+            "unit": "dB",
+            "detail": "风险：动态被压平",
+            "critical": false
+          },
+          {
+            "key": "spectrum",
+            "label": "分频段增益上限",
+            "status": "pass",
+            "value": 4.84,
+            "limit": 9.0,
+            "unit": "dB",
+            "detail": "风险：频段失衡",
+            "critical": false
+          }
+        ],
+        "metrics": {
+          "values": {
+            "true_peak_db": -3.0,
+            "sample_peak_db": -3.0,
+            "clipping_samples": 0,
+            "headroom_db": 3.0,
+            "noise_floor_out_db": -240.0,
+            "noise_floor_in_db": -240.0,
+            "noise_floor_increase_db": 0.0,
+            "latency_ms": 0.85,
+            "thd_pct": 0.004,
+            "stereo_correlation": 1.0,
+            "mono_sum_delta_db": -0.11,
+            "crest_in_db": 11.51,
+            "crest_out_db": 13.64,
+            "lufs_in": -16.42,
+            "lufs_out": -13.31,
+            "max_band_gain_db": 4.84,
+            "rms_out_db": -16.64
+          },
+          "meta": {
+            "sample_rate": 48000,
+            "source_duration_s": 3.0,
+            "preview_path": "/home/user/Doubao/chats/38456871010494722/audiofx-copilot/docs/demo/podcast-lowlatency/run-20261127-215630/mono-b24cf3d9.wav",
+            "axes": [
+              "dynamics",
+              "spatial",
+              "timbre"
+            ],
+            "headroom_plan_risk": "medium"
+          }
+        },
+        "render_seconds": 1.711,
+        "iteration": 0,
+        "chain_fingerprint": "7d4d179c2cff9dd4"
+      },
+      "perceptual": {
+        "candidate_id": "mono-b24cf3d9",
+        "dimensions": [
+          {
+            "key": "timbre_naturalness",
+            "label": "音色自然度",
+            "mean": 3.23,
+            "ci95": 0.1,
+            "comments": ""
+          },
+          {
+            "key": "dynamic_expressiveness",
+            "label": "动态表现力",
+            "mean": 4.48,
+            "ci95": 0.23,
+            "comments": ""
+          },
+          {
+            "key": "spatial_coherence",
+            "label": "空间一致性",
+            "mean": 4.28,
+            "ci95": 0.21,
+            "comments": ""
+          },
+          {
+            "key": "artifact_absence",
+            "label": "瑕疵抑制",
+            "mean": 4.85,
+            "ci95": 0.19,
+            "comments": ""
+          },
+          {
+            "key": "usefulness",
+            "label": "制作可用性",
+            "mean": 4.38,
+            "ci95": 0.23,
+            "comments": ""
+          }
+        ],
+        "overall": 4.24,
+        "preference_rank": 3,
+        "abx_accuracy": 0.625,
+        "abx_pvalue": 0.2272,
+        "flagged": [],
+        "notes": [
+          "模拟听评数据：仅用于演示流程，正式结论需替换为真实听评"
+        ]
+      },
+      "score": 26,
+      "status": "listened",
+      "adjustments": [
+        {
+          "iteration": 0,
+          "trigger": [
+            "loudness_match"
+          ],
+          "actions": [
+            {
+              "node": "__calibration__",
+              "module": "chain.post_gain_db",
+              "param": "post_gain_db",
+              "before": 0.0,
+              "after": 7.81
+            }
+          ],
+          "before": {
+            "true_peak_db": -10.81
+          },
+          "after": {
+            "true_peak_db": -3.0
+          }
+        }
+      ],
+      "rationale": "面向单声道兼容场景：保留低频锚定、去掉高单声道风险模块，优先兼容性与可懂度。 余量规划：总修整 +0.0 dB，预计峰值 -4.7 dBFS，风险等级 low。"
+    }
+  ]
+}

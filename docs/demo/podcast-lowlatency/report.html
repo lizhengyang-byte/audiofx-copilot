@@ -1,0 +1,124 @@
+<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'><title>AudioFX Copilot · 播客、干净、通透、低延迟、单声道优先</title><style>
+body{font-family:"Noto Sans CJK SC","PingFang SC",system-ui,sans-serif;max-width:980px;margin:32px auto;padding:0 20px;color:#23272b;line-height:1.65;background:#fafafa}
+h1{font-size:26px;border-bottom:3px solid #546e7a;padding-bottom:10px}
+h2{font-size:19px;margin-top:36px;color:#37474f}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:12px 0;background:#fff}
+th,td{border:1px solid #d7dde0;padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#eceff1}
+code{background:#eceff1;padding:1px 4px;border-radius:3px;font-size:12px}
+pre{background:#263238;color:#eceff1;padding:12px;border-radius:6px;overflow:auto}
+blockquote{border-left:4px solid #90a4ae;background:#fff;margin:12px 0;padding:8px 14px;color:#546e7a}
+figure{margin:18px 0;text-align:center}
+img{max-width:100%;border:1px solid #cfd8dc;border-radius:6px;background:#fff}
+figcaption{font-size:12px;color:#78909c;margin-top:6px}
+</style></head><body><h1>AudioFX Copilot 设计报告 · 播客、干净、通透、低延迟、单声道优先</h1>
+
+<blockquote>会话时间：20261127-215630　测试信号：<code>vocal</code>（峰值 -8.66 dBFS）　听评数据：模拟听评，仅演示流程</blockquote>
+
+<h2>1. 结论</h2>
+<li><strong>推荐方案</strong>：<code>safe-056ca32a</code>（保守保真 · 播客、干净、通透、低延迟、单声道优先）</li>
+<li>真峰值 <strong>-3.00 dBTP</strong>，有效余量 <strong>3.0 dB</strong>，THD+N <strong>0.00%</strong>，延迟 <strong>5.8 ms</strong>，单声道相关度 <strong>1.00</strong></li>
+<li>客观验证 <strong>13/13 项通过</strong>；听评总分 <strong>4.32/5</strong>（0 次规则调整，1 次峰值校准）</li>
+<li>推荐理由：以线性音色修正 + 并行压缩为主，尽量不改变原始动态与相位关系。 余量规划：总修整 +0.0 dB，预计峰值 -6.5 dBFS，风险等级 low。</li>
+
+<h2>2. 意图解析</h2>
+<p>原始意图：播客、干净、通透、低延迟、单声道优先</p>
+
+<table>
+<thead><tr><th>特征</th><th>值</th></tr></thead><tbody>
+<tr><td>brightness</td><td>0.30</td></tr>
+<tr><td>color</td><td>-0.20</td></tr>
+<tr><td>dynamics</td><td>0.50</td></tr>
+<tr><td>loudness</td><td>0.40</td></tr>
+<tr><td>low_latency</td><td>1.00</td></tr>
+<tr><td>mono_safe</td><td>1.00</td></tr>
+<tr><td>naturalness</td><td>0.70</td></tr>
+<tr><td>podcast</td><td>1.00</td></tr>
+<tr><td>space</td><td>0.40</td></tr>
+<tr><td>transient</td><td>0.30</td></tr>
+<tr><td>vocal</td><td>0.00</td></tr>
+<tr><td>warmth</td><td>0.20</td></tr>
+<tr><td>width</td><td>0.50</td></tr>
+</tbody></table>
+
+<h2>3. 候选对比</h2>
+<table>
+<thead><tr><th>候选</th><th>定位</th><th>客观验证</th><th>真峰值</th><th>有效余量</th><th>规则调整</th><th>听评总分</th><th>结论</th></tr></thead><tbody>
+<tr><td><code>safe-056ca32a</code></td><td>保守保真 · 播客、干净、通透、低延迟、单声道优先</td><td>通过</td><td>-3.0 dBTP</td><td>3.0 dB</td><td>0</td><td>4.32</td><td>推荐</td></tr>
+<tr><td><code>balanced-3689faca</code></td><td>平衡推荐 · 播客、干净、通透、低延迟、单声道优先</td><td>通过</td><td>-3.0 dBTP</td><td>3.0 dB</td><td>0</td><td>4.30</td><td>已听评</td></tr>
+<tr><td><code>expressive-559c0ce2</code></td><td>表现力优先 · 播客、干净、通透、低延迟、单声道优先</td><td>未通过</td><td>-3.0 dBTP</td><td>3.0 dB</td><td>3</td><td>—</td><td>未达标</td></tr>
+<tr><td><code>mono-b24cf3d9</code></td><td>单声道安全 · 播客、干净、通透、低延迟、单声道优先</td><td>通过</td><td>-3.0 dBTP</td><td>3.0 dB</td><td>0</td><td>4.24</td><td>已听评</td></tr>
+</tbody></table>
+
+<figure><img src="assets/levels.svg" alt="候选峰值与响度"><figcaption>候选峰值与响度</figcaption></figure>
+
+<h2>4. 推荐方案链路与余量</h2>
+<table>
+<thead><tr><th>#</th><th>模块</th><th>轴</th><th>关键参数</th><th>静态增益</th><th>前置修整</th><th>预算峰值</th></tr></thead><tbody>
+<tr><td>1</td><td>整体倾斜EQ (<code>timbre.tilt</code>)</td><td>timbre</td><td>tilt_db=0.93, pivot_hz=700</td><td>+0.5 dB</td><td>+0.0 dB</td><td>-8.2 dBFS</td></tr>
+<tr><td>2</td><td>低频切除 (<code>timbre.lowcut</code>)</td><td>timbre</td><td>cutoff_hz=60, slope_db_oct=18</td><td>+0.0 dB</td><td>+0.0 dB</td><td>-10.0 dBFS</td></tr>
+<tr><td>3</td><td>临场感提升 (<code>timbre.presence</code>)</td><td>timbre</td><td>gain_db=1.97, freq_hz=3500, q=0.9</td><td>+2.0 dB</td><td>+0.0 dB</td><td>-7.7 dBFS</td></tr>
+<tr><td>4</td><td>腔体共鸣 (<code>timbre.body</code>)</td><td>timbre</td><td>gain_db=0.44, freq_hz=240, q=1.1</td><td>+0.4 dB</td><td>+0.0 dB</td><td>-7.3 dBFS</td></tr>
+<tr><td>5</td><td>并行压缩 (<code>dynamics.parallel</code>)</td><td>dynamics</td><td>threshold_db=-28, ratio=4, blend=0.2, makeup_db=5</td><td>+1.0 dB</td><td>+0.0 dB</td><td>-6.3 dBFS</td></tr>
+<tr><td>6</td><td>真峰值限制器 (<code>dynamics.limiter</code>)</td><td>dynamics</td><td>ceiling_db=-1, release_ms=120, lookahead_ms=1</td><td>+0.0 dB</td><td>+0.0 dB</td><td>-6.3 dBFS</td></tr>
+<tr><td>7</td><td>低频单声道锚定 (<code>spatial.monobass</code>)</td><td>spatial</td><td>freq_hz=140, slope_db_oct=12</td><td>+0.0 dB</td><td>+0.0 dB</td><td>-6.7 dBFS</td></tr>
+<tr><td>8</td><td>中侧扩展 (<code>spatial.width</code>)</td><td>spatial</td><td>width=1, mono_below_hz=140</td><td>+0.0 dB</td><td>+0.0 dB</td><td>-6.7 dBFS</td></tr>
+<tr><td>9</td><td>距离空气吸收 (<code>spatial.depth</code>)</td><td>spatial</td><td>distance_m=1, mix=0.12, lowpass_hz=14000</td><td>+0.0 dB</td><td>+0.0 dB</td><td>-6.5 dBFS</td></tr>
+</tbody></table>
+
+<p>余量策略：目标峰值 <strong>-3.0 dBFS</strong>（天花板 -1 dBTP + 2 dB 规划裕度），静态总增益 +3.9 dB，总修整 <strong>+0.0 dB</strong>，风险 <code>low</code>。</p>
+
+<figure><img src="assets/headroom_budget.svg" alt="逐级余量预算"><figcaption>逐级余量预算</figcaption></figure>
+
+<h2>5. 客观验证（先信号与功能，后听感）</h2>
+<table>
+<thead><tr><th>检查项</th><th>结果</th><th>实测</th><th>阈值</th><th>说明</th></tr></thead><tbody>
+<tr><td>三方向覆盖（音色/动态/空间） (<code>functional_axes</code>)</td><td>✅ pass</td><td>1.00 bool</td><td>1.00 bool</td><td>链路覆盖三方向</td></tr>
+<tr><td>旁通直通一致性 (<code>functional_bypass</code>)</td><td>✅ pass</td><td>-240.00 dB</td><td>-80.00 dB</td><td>全旁通与输入的残差</td></tr>
+<tr><td>真峰值 (<code>true_peak</code>)</td><td>✅ pass</td><td>-3.00 dBTP</td><td>-1.00 dBTP</td><td>风险：超限会被平台再压或硬削</td></tr>
+<tr><td>采样峰值 (<code>sample_peak</code>)</td><td>✅ pass</td><td>-3.00 dBFS</td><td>-0.50 dBFS</td><td>风险：采样点逼近满刻度</td></tr>
+<tr><td>削波采样数 (<code>clipping</code>)</td><td>✅ pass</td><td>0.00 samples</td><td>0 samples</td><td>风险：硬削波不可逆</td></tr>
+<tr><td>有效余量 (<code>headroom</code>)</td><td>✅ pass</td><td>3.00 dB</td><td>2.00 dB</td><td>风险：后续母带/编码无空间</td></tr>
+<tr><td>底噪绝对电平 (<code>noise_floor</code>)</td><td>✅ pass</td><td>-240.00 dBFS</td><td>-45.00 dBFS</td><td>风险：混响/饱和/增益级自噪</td></tr>
+<tr><td>底噪增量 (<code>noise_increase</code>)</td><td>✅ pass</td><td>0.00 dB</td><td>6.00 dB</td><td>风险：相对输入噪声恶化</td></tr>
+<tr><td>链路延迟 (<code>latency</code>)</td><td>✅ pass</td><td>5.77 ms</td><td>40.00 ms</td><td>风险：影响同步与现场可用性</td></tr>
+<tr><td>非线性失真 (THD+N) (<code>distortion</code>)</td><td>✅ pass</td><td>0.00 %</td><td>3.00 %</td><td>1 kHz 正弦探针；时变模块会抬高读数</td></tr>
+<tr><td>单声道兼容性 (<code>mono_compat</code>)</td><td>✅ pass</td><td>1.00 corr</td><td>0.30 corr</td><td>单声道叠加电平变化 -0.12 dB</td></tr>
+<tr><td>峰均比保留 (<code>crest</code>)</td><td>✅ pass</td><td>-2.86 dB</td><td>6.00 dB</td><td>风险：动态被压平</td></tr>
+<tr><td>分频段增益上限 (<code>spectrum</code>)</td><td>✅ pass</td><td>4.19 dB</td><td>9.00 dB</td><td>风险：频段失衡</td></tr>
+</tbody></table>
+
+<figure><img src="assets/validation_matrix.svg" alt="验证矩阵"><figcaption>验证矩阵</figcaption></figure>
+
+<h2>6. 听感评价</h2>
+<table>
+<thead><tr><th>维度</th><th>均值</th><th>95% CI</th></tr></thead><tbody>
+<tr><td>音色自然度</td><td>3.60</td><td>±0.23</td></tr>
+<tr><td>动态表现力</td><td>4.70</td><td>±0.21</td></tr>
+<tr><td>空间一致性</td><td>4.27</td><td>±0.21</td></tr>
+<tr><td>瑕疵抑制</td><td>4.77</td><td>±0.16</td></tr>
+<tr><td>制作可用性</td><td>4.28</td><td>±0.27</td></tr>
+</tbody></table>
+
+<p>综合 <strong>4.32/5</strong>，ABX 正确率 <strong>62%</strong>（p=0.227），排名第 1。</p>
+<li>模拟听评数据：仅用于演示流程，正式结论需替换为真实听评</li>
+
+<figure><img src="assets/listening_radar.svg" alt="听感雷达"><figcaption>听感雷达</figcaption></figure>
+
+<h2>7. 调整与复验记录</h2>
+<table>
+<thead><tr><th>轮次</th><th>触发</th><th>动作</th></tr></thead><tbody>
+<tr><td>峰值校准</td><td>loudness_match</td><td><code>chain.post_gain_db</code> · <code>post_gain_db</code>：0.0 → 0.71</td></tr>
+</tbody></table>
+
+<h2>8. 复现</h2>
+<pre><code>
+python -m audiofx_copilot.cli run &quot;播客、干净、通透、低延迟、单声道优先&quot; --stem vocal --seconds 3 --out runs --report
+</code></pre>
+
+<h2>9. 限制</h2>
+<li>参考 DSP 为教学级近似实现，指标用于流程验证，不等同于商业插件的实测性能。</li>
+<li>听评为模拟数据时只验证流程，不得当作听感结论；正式评审需导入真实听评 JSON。</li>
+<li>LUFS 采用 BS.1770 近似（48 kHz），其它采样率使用等效滤波。</li>
+
+<p>_生成于 20261127-215630 · AudioFX Copilot_</p></body></html>

@@ -9,7 +9,7 @@ from audiofx_copilot.candidates import _build_variant
 from audiofx_copilot.headroom import plan_headroom, stage_gain_db
 from audiofx_copilot.models import Chain, GateViolation, Node
 from audiofx_copilot.modules import registry as reg
-from audiofx_copilot.perceive import PanelData, evaluate
+from audiofx_copilot.perceive import PanelData, evaluate, simulate_panel
 from audiofx_copilot.pipeline import Pipeline
 from audiofx_copilot.signals import make_stem
 from audiofx_copilot.validate import sample_peak_db, validate
@@ -188,3 +188,37 @@ def test_single_axis_chain_fails_gate(registry):
                                 make_stem("vocal", 0.5), listen=True)
     assert not cand.validation.passed
     assert cand.perceptual is None
+
+
+def test_validation_report_is_bound_to_chain_state(registry):
+    """A report for chain A must never be reused to listen to chain B."""
+    pipe = Pipeline(registry=registry)
+    x = make_stem("vocal", 1.0)
+    cand = pipe.evaluate_custom("链路状态绑定", [
+        {"module_id": "timbre.lowcut", "params": {"cutoff_hz": 60}},
+        {"module_id": "dynamics.compressor", "params": {"makeup_db": 3}},
+        {"module_id": "spatial.width", "params": {"width": 1.2}},
+    ], x, listen=False)
+    if not cand.validation.passed:
+        pytest.skip("fixture chain did not pass validation in this build")
+    panel = simulate_panel(cand)
+    cand.chain.nodes[0].params["cutoff_hz"] = 95.0
+    with pytest.raises(GateViolation, match="验证后被修改"):
+        evaluate(cand, panel)
+
+
+def test_malformed_panel_is_rejected(registry):
+    pipe = Pipeline(registry=registry)
+    x = make_stem("vocal", 1.0)
+    cand = pipe.evaluate_custom("面板校验", [
+        {"module_id": "timbre.lowcut", "params": {"cutoff_hz": 60}},
+        {"module_id": "dynamics.compressor", "params": {"makeup_db": 3}},
+        {"module_id": "spatial.width", "params": {"width": 1.2}},
+    ], x, listen=False)
+    if not cand.validation.passed:
+        pytest.skip("fixture chain did not pass validation in this build")
+    with pytest.raises(ValueError, match="超出 1–5"):
+        evaluate(cand, PanelData(scores={"L1": {"usefulness": 7}}))
+    with pytest.raises(ValueError, match="ABX 正确数"):
+        evaluate(cand, PanelData(scores={"L1": {"usefulness": 4}},
+                                 abx_trials=10, abx_correct=11))

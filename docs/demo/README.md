@@ -1,7 +1,6 @@
 # AudioFX Copilot 演示报告
 
 > 以下报告由 `python scripts/build_demo.py` 自动生成，听评为**模拟面板**，仅演示门控流程。
-> GitHub 版仅保留一张余量预算图，其余图表在本地运行脚本后生成。
 
 ## 电影感鼓组 · 宽声场且有冲击力
 

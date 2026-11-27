@@ -13,5 +13,3 @@ runs/
 
 docs/demo/*/run-*/
 
-docs/demo/*/assets/*.svg
-!docs/demo/cinematic-drums/assets/headroom_budget.svg
