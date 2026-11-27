@@ -16,6 +16,7 @@ from pydantic import BaseModel, Field
 
 from .audio_io import write_wav
 from .modules import AXES, by_axis, registry
+from .external import CatalogError, load_pipedal_catalog
 from .signals import make_stem
 from .pipeline import Pipeline, PipelineConfig
 from .report import write_report
@@ -66,6 +67,34 @@ def modules(axis: Optional[str] = None):
     return {"axes": [{"key": a, "zh": {"timbre": "音色", "dynamics": "动态", "spatial": "空间"}[a],
                       "count": len(by_axis(a))} for a in AXES],
             "modules": [m.to_dict() for m in sorted(items, key=lambda m: (m.axis, m.id))]}
+
+
+_EXTERNAL_CATALOG: Dict[bool, object] = {}
+
+
+def _catalog(full: bool = False):
+    if full not in _EXTERNAL_CATALOG:
+        from .external import CATALOG_PATH
+        if full and not CATALOG_PATH.exists():
+            raise HTTPException(404, "full catalog not fetched; run scripts/fetch_external_catalog.py")
+        try:
+            _EXTERNAL_CATALOG[full] = load_pipedal_catalog(CATALOG_PATH if full else None)
+        except CatalogError as exc:
+            raise HTTPException(500, f"external catalog unavailable: {exc}") from exc
+    return _EXTERNAL_CATALOG[full]
+
+
+@app.get("/api/catalog")
+def external_catalog(axis: Optional[str] = None, q: Optional[str] = None, full: bool = False):
+    """Real open-source plugin catalog (metadata only, not renderable)."""
+    cat = _catalog(full)
+    try:
+        items = cat.filter(axis=axis, query=q)
+    except CatalogError as exc:
+        raise HTTPException(400, str(exc)) from exc
+    return {"source": cat.source, "summary": cat.summary(),
+            "filtered": len(items),
+            "entries": [e.to_dict() for e in items]}
 
 
 @app.post("/api/run")

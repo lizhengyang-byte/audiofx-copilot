@@ -17,6 +17,7 @@ from rich.console import Console
 from rich.table import Table
 
 from .modules import by_axis, registry
+from .external import AXIS_ZH, CatalogError, load_pipedal_catalog
 from .pipeline import Pipeline, PipelineConfig
 from .report import write_report
 from .perceive import PanelData
@@ -41,6 +42,43 @@ def list_modules(axis: Optional[str] = typer.Option(None, help="timbre / dynamic
                       f"{m.crest_delta_db:+.1f} dB", f"{m.latency_ms:.1f} ms",
                       "是" if m.nonlinear else "否", f"{m.mono_risk:.2f}")
     console.print(table)
+
+
+@app.command("catalog")
+def catalog(axis: Optional[str] = typer.Option(None, help="timbre / dynamics / spatial"),
+            query: Optional[str] = typer.Option(None, "--q", help="按名称、类型或作者过滤"),
+            path: Optional[Path] = typer.Option(None, "--path", help="自定义 PiPedal JSON 路径"),
+            full: bool = typer.Option(False, "--full", help="使用抓取到的完整目录"),
+            as_json: bool = typer.Option(False, "--json", help="输出 JSON")):
+    if full and not path:
+        from .external import CATALOG_PATH
+        if not CATALOG_PATH.exists():
+            raise typer.BadParameter("完整目录尚未抓取，请先运行 python scripts/fetch_external_catalog.py")
+        path = CATALOG_PATH
+    try:
+        cat = load_pipedal_catalog(path)
+    except CatalogError as exc:
+        raise typer.BadParameter(str(exc)) from exc
+    items = cat.filter(axis=axis, query=query)
+    if as_json:
+        payload = cat.to_dict()
+        payload["entries"] = [e.to_dict() for e in items]
+        payload["filtered"] = len(items)
+        console.print_json(json.dumps(payload, ensure_ascii=False))
+        return
+    table = Table(title=f"真实开源音效目录（{len(items)}/{len(cat.entries)}）")
+    for col in ("模块", "类型", "方向", "参数", "音频 I/O", "作者"):
+        table.add_column(col)
+    for e in sorted(items, key=lambda x: (x.axis or "zzz", x.name.casefold())):
+        table.add_row(e.name, e.display_type, AXIS_ZH.get(e.axis or "", "未分类"),
+                      str(len(e.controls)), f"{e.audio_inputs}→{e.audio_outputs}", e.author or "—")
+    console.print(table)
+    src = cat.source
+    console.print(f"[dim]来源 {src.get('repository', '')} · {src.get('license', '')} · "
+                  f"blob {str(src.get('blob_sha', ''))[:8]} · {src.get('mode', '')} · "
+                  f"仅元数据，绑定 DSP 后才可渲染[/dim]")
+    if src.get("mode") == "sample":
+        console.print("[dim]当前为 4 条真实样例；完整 75 条请运行 python scripts/fetch_external_catalog.py 后加 --full[/dim]")
 
 
 @app.command("design")
