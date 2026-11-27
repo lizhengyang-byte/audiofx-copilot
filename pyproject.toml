@@ -36,7 +36,7 @@ audiofx = "audiofx_copilot.cli:app"
 include = ["audiofx_copilot*"]
 
 [tool.setuptools.package-data]
-audiofx_copilot = ["web/*.html"]
+audiofx_copilot = ["web/*.html", "data/external/pipedal/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

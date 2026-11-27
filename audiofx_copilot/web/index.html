@@ -126,6 +126,7 @@ footer{margin-top:34px;color:#8a9aa1;font-size:11px}
       <p class="label" style="margin-top:14px">模块库 / 手动链路</p>
       <div style="display:flex;gap:6px;flex-wrap:wrap">
         <button class="chip" id="libBtn">查看 24 个模块 →</button>
+        <button class="chip" id="extBtn">真实开源目录（样例）→</button>
         <button class="chip" id="customBtn">自定义链路 JSON →</button>
       </div>
       <div id="customBox" style="display:none;margin-top:10px">
@@ -143,6 +144,11 @@ footer{margin-top:34px;color:#8a9aa1;font-size:11px}
 
   <div class="lib card" id="lib"><p class="label" style="font-size:13px">模块库（按方向）</p><div id="libBody"></div></div>
 
+  <div class="lib card" id="extLib" style="display:none">
+    <p class="label" style="font-size:13px">真实开源音效目录 · PiPedal / LV2（仅元数据）</p>
+    <div id="extBody"></div>
+  </div>
+
   <footer>AudioFX Copilot v0.1 · 参考 DSP 用于流程验证，不等同商业插件实测；模拟听评仅演示门控流程。</footer>
 </div>
 
@@ -157,6 +163,7 @@ $("#seconds").oninput = () => $("#secLabel").textContent = (+$("#seconds").value
 
 const AXIS = {timbre: "音色", dynamics: "动态", spatial: "空间"};
 const STATUS = {pass: "通过", warn: "警告", fail: "失败"};
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 function setStep(i, total) {
   document.querySelectorAll("#steps .step").forEach((el, idx) => {
@@ -283,6 +290,22 @@ $("#evalBtn").onclick = async () => {
   } catch (e) {
     $("#err").style.display="block"; $("#err").textContent = "验证失败：" + e.message;
   } finally { $("#evalBtn").disabled = false; }
+};
+
+$("#extBtn").onclick = async () => {
+  const box = $("#extLib");
+  if (box.style.display === "block") { box.style.display = "none"; return; }
+  box.style.display = "block";
+  if ($("#extBody").dataset.loaded) return;
+  const res = await fetch("/api/catalog"); const data = await res.json();
+  const src = data.source || {};
+  const head = `<div style="font-size:11px;color:#64757d;margin-bottom:8px">来源 ${esc(src.repository || "")} · ${esc(src.license || "")} · blob ${esc((src.blob_sha || "").slice(0, 8))} · ${data.summary.total} 个插件，${data.summary.with_controls} 个带参数；仅元数据，绑定 DSP 后才可渲染。</div>`;
+  $("#extBody").innerHTML = head + data.entries.map((e) => `<div class="row">
+     <i class="dot ${esc(e.axis || "")}"></i>
+     <span class="name">${esc(e.name)}</span>
+     <span class="mid" style="color:#8a9aa1;font-size:10px">${esc(e.display_type)}</span>
+     <span class="desc">${esc(e.description || "—")} · ${e.controls.length} 参数</span></div>`).join("");
+  $("#extBody").dataset.loaded = "1";
 };
 
 $("#libBtn").onclick = async () => {
