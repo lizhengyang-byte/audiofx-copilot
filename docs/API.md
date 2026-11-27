@@ -25,6 +25,26 @@
 }
 ```
 
+### `GET /api/catalog[?axis=timbre|dynamics|spatial][&full=true][&q=...]`
+
+真实开源插件目录（PiPedal / LV2）。默认返回仓库内 4 条真实样例（音色 1、动态 1、空间 2）；抓取完整目录后可用 `full=true` 返回 75 条。条目只含元数据与插件声明的参数范围，`renderable=false`，绑定 DSP 后才可渲染。
+
+```json
+{
+  "source": {"source": "PiPedal", "repository": "https://github.com/rerdavies/pipedal",
+              "license": "MIT", "blob_sha": "995335ba952892055437aacd7bb44e5c76bb7106"},
+  "summary": {"total": 4, "by_axis": {"timbre": 1, "dynamics": 1, "spatial": 2},
+               "unclassified": 0, "with_controls": 4},
+  "filtered": 2,
+  "entries": [{
+    "name": "GxDelay-Stereo", "display_type": "Delay", "axis": "spatial",
+    "audio_inputs": 2, "audio_outputs": 2,
+    "controls": [{"name": "R Time", "symbol": "timt_r", "min": 1, "max": 5000, "default": 1000}],
+    "renderable": false, "binding_required": true
+  }]
+}
+```
+
 ### `POST /api/run`
 
 请求：
@@ -90,8 +110,8 @@
 
 | 状态 | 场景 |
 |---|---|
-| 400 | 非法 axis / 未知 stem |
-| 404 | 音频或报告不存在 |
+| 400 | 非法 axis / 未知 stem / 空链路 |
+| 404 | 音频、报告或未抓取的完整目录 |
 | 500 | 渲染异常（详见服务端日志） |
 
 ## 在生产化时需要补的

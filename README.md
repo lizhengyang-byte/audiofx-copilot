@@ -1,6 +1,6 @@
 # AudioFX Copilot · 音效链路 AI 辅助工作台
 
-[![tests](https://img.shields.io/badge/tests-18%20passed-2e7d32)](tests) [![CI](https://github.com/lizhengyang-byte/audiofx-copilot/actions/workflows/ci.yml/badge.svg)](https://github.com/lizhengyang-byte/audiofx-copilot/actions/workflows/ci.yml) [![python](https://img.shields.io/badge/python-3.10%2B-3776ab)](pyproject.toml) [![license](https://img.shields.io/badge/license-MIT-546e7a)](LICENSE)
+[![tests](https://img.shields.io/badge/tests-26%20passed-2e7d32)](tests) [![CI](https://github.com/lizhengyang-byte/audiofx-copilot/actions/workflows/ci.yml/badge.svg)](https://github.com/lizhengyang-byte/audiofx-copilot/actions/workflows/ci.yml) [![python](https://img.shields.io/badge/python-3.10%2B-3776ab)](pyproject.toml) [![license](https://img.shields.io/badge/license-MIT-546e7a)](LICENSE)
 
 > 输入一句创作意图，工具在 **音色 / 动态 / 空间** 三个方向里选模块、组链路、配参数；
 > 先按算法特性逐级预留信号余量，再生成可比候选，**先验证信号与功能，达标后才做听感评价**，
@@ -11,6 +11,7 @@ AudioFX Copilot 是一个面向混音/母带/播客/现场扩声的**链路设�
 
 - **手动链路**：CLI `evaluate` / API `POST /api/evaluate` / 工作台 JSON 面板，自己选模块、填参数，仍走同一套预算与门控。
 - **24 个参考音效模块**，三方向各 8 个，全部带算法元数据（静态增益、峰均比影响、噪声底、延迟、非线性、单声道风险）。
+- **真实开源目录**：导入 PiPedal 的 LV2 插件 JSON（MIT，完整 75 条；仓库附 4 条真实样例），保留插件声明的参数范围；只做发现，不伪装可渲染。
 - **逐级余量预算**：按模块算法特性（而不是一个全局 makeup）在每一级预留 head-room，非线性级额外下压。
 - **可比候选**：同一意图、同一测试信号生成 3–4 个方案，并做**真峰值对齐**，避免"谁更响谁赢"。
 - **验证门**：真峰值/削波/余量/底噪/延迟/失真/单声道/频段增益先过关，**未通过不允许听评**（代码级 `GateViolation`）；报告还绑定链路指纹，验证后改参数会导致报告失效。
@@ -30,8 +31,9 @@ cd audiofx-copilot
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
 
-# 1) 看模块库
+# 1) 看模块库 / 看真实开源目录
 audiofx modules --axis spatial
+audiofx catalog [--axis ...] [--full]  # 默认 4 条真实样例；--full 看抓取后的完整目录
 
 # 2) 只设计候选（不渲染）
 audiofx design "温暖、人声自然、动态克制，宽但单声道安全" --stem vocal
@@ -133,6 +135,7 @@ for each stage:
 
 ```text
 audiofx modules [--axis timbre|dynamics|spatial] [--json]
+audiofx catalog [--axis ...] [--q ...] [--full] [--json]
 audiofx design "意图" [--stem ...] [--seconds N] [--json-out candidates.json]
 audiofx run "意图" [--stem ...] [--out runs] [--report/--no-report] [--real-panel panel.json]
 audiofx evaluate examples/custom_chain.json [--stem vocal] [--listen/--no-listen]
@@ -156,7 +159,7 @@ audiofx serve [--host 0.0.0.0] [--port 8000]
 
 ## Web API
 
-`GET /api/modules` · `POST /api/run` · `GET /api/wav/{stamp}/{name}` · `GET /api/report/{stamp}` · `GET /api/panel-template`
+`GET /api/modules` · `GET /api/catalog` · `POST /api/run` · `POST /api/evaluate` · `GET /api/wav/{stamp}/{name}` · `GET /api/report/{stamp}` · `GET /api/panel-template`
 
 `POST /api/run` 请求体：
 
@@ -175,6 +178,7 @@ audiofx serve [--host 0.0.0.0] [--port 8000]
 | [EVALUATION_PROTOCOL.md](docs/EVALUATION_PROTOCOL.md) | 测试信号、检查阈值、听评与 ABX、修正规则 |
 | [MODULES.md](docs/MODULES.md) | 24 个模块参数与算法元数据 |
 | [API.md](docs/API.md) | HTTP 接口与生产化注意事项 |
+| [EXTERNAL_CATALOG.md](docs/EXTERNAL_CATALOG.md) | 真实开源 JSON 的来源、许可、归一化与绑定边界 |
 
 ## 项目结构
 
@@ -187,25 +191,28 @@ audiofx_copilot/
 ├── candidates.py  # 意图解析 + 四类候选生成
 ├── validate.py    # 客观验证与阈值
 ├── perceive.py    # 听评协议、门控、ABX、排名
+├── external.py    # 真实开源目录导入（PiPedal LV2 JSON）
 ├── adjust.py      # 失败项 → 参数动作
 ├── pipeline.py    # 设计→预算→验证→校准→修正→听评→推荐
 ├── report.py      # Markdown/HTML + 图表
 ├── cli.py / api.py / web/index.html
-tests/             # 18 项核心测试
+tests/             # 26 项核心测试
 docs/              # 架构、模块、余量、评估协议、API、演示报告
 examples/          # 快速上手、外部模块 manifest、听评模板
 scripts/build_demo.py
+scripts/fetch_external_catalog.py
+data/external/pipedal/   # 4 条真实样例 + SOURCE + MIT 许可
 ```
 
 ## 可复现性
 
 ```bash
-pytest -q                      # 18 passed
+pytest -q                      # 26 passed
 python scripts/build_demo.py   # 生成 docs/demo/* 报告与四类图表
-pytest -q                      # 18 passed
+pytest -q                      # 26 passed
 ```
 
-GitHub Actions 在 Python 3.10 / 3.11 / 3.12 上跑测试，并单独重建设演示报告，检查三份 Markdown 与验证矩阵图表是否生成。
+GitHub Actions 在 Python 3.10 / 3.11 / 3.12 上跑测试，并单独重建演示报告，检查三份 Markdown 与验证矩阵图表是否生成。真实目录测试直接读仓库内 4 条样例，不依赖网络；完整目录由 `scripts/fetch_external_catalog.py` 按需抓取。
 
 ## 限制与边界
 
