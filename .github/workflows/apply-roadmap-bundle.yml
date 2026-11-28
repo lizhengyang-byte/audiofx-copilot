@@ -1,5 +1,6 @@
 name: apply-roadmap-bundle
 on:
+  workflow_dispatch:
   push:
     paths:
       - roadmap-bundle.tar.gz
