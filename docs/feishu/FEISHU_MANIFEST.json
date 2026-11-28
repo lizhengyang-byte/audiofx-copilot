@@ -1,0 +1,94 @@
+{
+  "repo": "https://github.com/lizhengyang-byte/audiofx-copilot",
+  "feishu_folder": "https://my.feishu.cn/drive/folder/Bp23fy4LplsRSxdKNaccNSgXnFc",
+  "exported_at": "2026-11-28",
+  "source_revision": 15,
+  "note": "Feishu docx exports, committed as GitHub mirror. Local Markdown under docs/ remains the editable source; re-export after editing Feishu.",
+  "documents": [
+    {
+      "path": "README.md",
+      "title": "01 项目总览（README）",
+      "token": "OyNZd1jkCo8mGhx8FbFcJsDZnBg",
+      "url": "https://my.feishu.cn/docx/OyNZd1jkCo8mGhx8FbFcJsDZnBg",
+      "exported_file": "docs/feishu/01-project-overview.md"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "title": "02 架构设计（ARCHITECTURE）",
+      "token": "WpPRdENIxoiqMBxiAxTcl1aDnIp",
+      "url": "https://my.feishu.cn/docx/WpPRdENIxoiqMBxiAxTcl1aDnIp",
+      "exported_file": "docs/feishu/02-architecture.md"
+    },
+    {
+      "path": "docs/HEADROOM.md",
+      "title": "03 余量预算（HEADROOM）",
+      "token": "EWUdd6znioEVuFxeIKCcc8lTnTd",
+      "url": "https://my.feishu.cn/docx/EWUdd6znioEVuFxeIKCcc8lTnTd",
+      "exported_file": "docs/feishu/03-headroom.md"
+    },
+    {
+      "path": "docs/EVALUATION_PROTOCOL.md",
+      "title": "04 评估协议（EVALUATION_PROTOCOL）",
+      "token": "GaUGd5f09o5CT8x4ujeccflxnNf",
+      "url": "https://my.feishu.cn/docx/GaUGd5f09o5CT8x4ujeccflxnNf",
+      "exported_file": "docs/feishu/04-evaluation-protocol.md"
+    },
+    {
+      "path": "docs/MODULES.md",
+      "title": "05 模块库（MODULES）",
+      "token": "P4ccdQuyDoOciuxUDnvcaIlXnIb",
+      "url": "https://my.feishu.cn/docx/P4ccdQuyDoOciuxUDnvcaIlXnIb",
+      "exported_file": "docs/feishu/05-modules.md"
+    },
+    {
+      "path": "docs/API.md",
+      "title": "06 HTTP API",
+      "token": "An4qdbuOEo7fjTxN7SVcRMqunNf",
+      "url": "https://my.feishu.cn/docx/An4qdbuOEo7fjTxN7SVcRMqunNf",
+      "exported_file": "docs/feishu/06-http-api.md"
+    },
+    {
+      "path": "docs/EXTERNAL_CATALOG.md",
+      "title": "07 真实开源目录（EXTERNAL_CATALOG）",
+      "token": "Dqq1d1S7coPrMkx4FDYcalG4n43",
+      "url": "https://my.feishu.cn/docx/Dqq1d1S7coPrMkx4FDYcalG4n43",
+      "exported_file": "docs/feishu/07-external-catalog.md"
+    },
+    {
+      "path": "docs/demo/README.md",
+      "title": "08 演示报告索引",
+      "token": "LAr6dmjaVoynqDxYSNhckFEAnQd",
+      "url": "https://my.feishu.cn/docx/LAr6dmjaVoynqDxYSNhckFEAnQd",
+      "exported_file": "docs/feishu/08-demo-index.md"
+    },
+    {
+      "path": "docs/demo/cinematic-drums/report.md",
+      "title": "09 演示·电影感鼓组",
+      "token": "DWcadjkReoyEQVxLWOMcc8gbnWg",
+      "url": "https://my.feishu.cn/docx/DWcadjkReoyEQVxLWOMcc8gbnWg",
+      "exported_file": "docs/feishu/09-demo-cinematic-drums.md"
+    },
+    {
+      "path": "docs/demo/warm-vocal/report.md",
+      "title": "10 演示·温暖人声",
+      "token": "ZFyxdco9coF4KlxZ6JOcLpjsnTE",
+      "url": "https://my.feishu.cn/docx/ZFyxdco9coF4KlxZ6JOcLpjsnTE",
+      "exported_file": "docs/feishu/10-demo-warm-vocal.md"
+    },
+    {
+      "path": "docs/demo/podcast-lowlatency/report.md",
+      "title": "11 演示·播客低延迟",
+      "token": "Gu40dMuSvovkxSxXgOlc8nvmn6c",
+      "url": "https://my.feishu.cn/docx/Gu40dMuSvovkxSxXgOlc8nvmn6c",
+      "exported_file": "docs/feishu/11-demo-podcast-lowlatency.md"
+    }
+  ],
+  "folder_token": "Bp23fy4LplsRSxdKNaccNSgXnFc",
+  "main_document": {
+    "title": "AudioFX Copilot 音效链路 AI 辅助工具 · 项目文档",
+    "token": "MpkMdSnU3oOLpBxYvsScAqbCnye",
+    "url": "https://my.feishu.cn/docx/MpkMdSnU3oOLpBxYvsScAqbCnye",
+    "exported_file": "docs/feishu/00-project-document.md",
+    "revision_id": 15
+  }
+}
