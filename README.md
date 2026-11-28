@@ -1,6 +1,6 @@
 # AudioFX Copilot · 音效链路 AI 辅助工作台
 
-[![tests](https://img.shields.io/badge/tests-26%20passed-2e7d32)](tests) [![CI](https://github.com/lizhengyang-byte/audiofx-copilot/actions/workflows/ci.yml/badge.svg)](https://github.com/lizhengyang-byte/audiofx-copilot/actions/workflows/ci.yml) [![python](https://img.shields.io/badge/python-3.10%2B-3776ab)](pyproject.toml) [![license](https://img.shields.io/badge/license-MIT-546e7a)](LICENSE)
+[![tests](https://img.shields.io/badge/tests-45%20passed-2e7d32)](tests) [![CI](https://github.com/lizhengyang-byte/audiofx-copilot/actions/workflows/ci.yml/badge.svg)](https://github.com/lizhengyang-byte/audiofx-copilot/actions/workflows/ci.yml) [![python](https://img.shields.io/badge/python-3.10%2B-3776ab)](pyproject.toml) [![license](https://img.shields.io/badge/license-MIT-546e7a)](LICENSE)
 
 > 输入一句创作意图，工具在 **音色 / 动态 / 空间** 三个方向里选模块、组链路、配参数；
 > 先按算法特性逐级预留信号余量，再生成可比候选，**先验证信号与功能，达标后才做听感评价**，
@@ -17,7 +17,11 @@ AudioFX Copilot 是一个面向混音/母带/播客/现场扩声的**链路设�
 - **验证门**：真峰值/削波/余量/底噪/延迟/失真/单声道/频段增益先过关，**未通过不允许听评**（代码级 `GateViolation`）；报告还绑定链路指纹，验证后改参数会导致报告失效。
 - **听评协议**：五维评分 + ABX，支持导入真实听评 JSON；内置模拟面板仅用于演示与 CI，并强制标注。
 - **调整复验闭环**：失败项映射为参数动作（降驱动、收湿声、限宽、加低频锚定……），改完必须重新测量。
-- **交付物**：CLI、FastAPI 单页工作台、Markdown/HTML 报告（含余量预算、验证矩阵、听感雷达、电平对照）、WAV 预览。
+- **真实插件测量**：`pedalboard` 离线宿主加载 VST3/AU，五组探针实测增益、底噪、延迟、THD、单声道风险；无宿主直接报错，不伪造数据。
+- **多轨 / 总线工程**：三套模板（播客、音乐、并行人声），逐轨 / 逐 send / 逐总线分层预算，恒定功率 pan，master 真峰值闭环，dry mix + bypass 残差校验。
+- **统计结论**：Bradley–Terry（MM 迭代 + 半胜平滑）偏好强度、bootstrap 第一名概率、双因素方差分析与偏 η²。
+- **DAW 互通**：导出 Reaper `.rpp`（folder 总线、stem/mix 引用、链路 NOTES）与 Ableton `.als` 骨架，完整 FX 拓扑写 sidecar，不伪造 VST 标识。
+- **交付物**：CLI、FastAPI 单页工作台、Markdown/HTML 报告（含余量预算、验证矩阵、听感雷达、电平对照）、WAV 预览、多轨工程与 DAW 工程文件。
 
 English abstract: *AudioFX Copilot turns a natural-language mixing intent into comparable effect chains across timbre, dynamics and spatial axes. It budgets head-room from each algorithm's declared behaviour, validates the rendered signal and function first, and only then runs a gated perceptual review; failures trigger measurable parameter repairs and re-validation.*
 
@@ -43,6 +47,13 @@ audiofx run "电影感、宽声场、低频有冲击力" --stem drums --seconds 
 
 # 4) 打开工作台
 audiofx serve --port 8000   # http://127.0.0.1:8000
+
+# 5) 多轨工程 / 真实插件 / 统计 / DAW 导出
+audiofx project templates
+audiofx project render examples/project-music.json --out runs/music --audio
+audiofx plugin status
+audiofx stats examples/panel_template.json
+audiofx project export examples/project-music.json --format rpp --out runs/music.rpp
 ```
 
 一次 `run` 会写出：
@@ -57,6 +68,13 @@ runs/
 ├── report.html
 └── assets/*.svg
 ```
+
+## 多轨 / 插件 / 统计 / DAW 示例（已提交）
+
+- 多轨工程报告：[docs/demo/music-project/report.md](docs/demo/music-project/report.md)，含 `project.json`、`mix.wav`、`dry_mix.wav`、`stems/`、Reaper `.rpp` 与 sidecar。
+- 听评统计示例：[docs/demo/music-project/stats.json](docs/demo/music-project/stats.json)，Bradley–Terry 强度 + 双因素 ANOVA。
+- 插件宿主状态：[docs/demo/plugin-status.json](docs/demo/plugin-status.json)；无插件机器会明确返回 `available=false`。
+- 真实插件绑定示例：[examples/vst3_binding.json](examples/vst3_binding.json)，`audiofx plugin measure` 读取后离线渲染并实测。
 
 ## 演示报告（已提交）
 
@@ -140,6 +158,16 @@ audiofx design "意图" [--stem ...] [--seconds N] [--json-out candidates.json]
 audiofx run "意图" [--stem ...] [--out runs] [--report/--no-report] [--real-panel panel.json]
 audiofx evaluate examples/custom_chain.json [--stem vocal] [--listen/--no-listen]
 audiofx serve [--host 0.0.0.0] [--port 8000]
+
+audiofx project templates
+audiofx project init --template podcast|music|parallel-vocal --out project.json
+audiofx project render project.json [--out DIR] [--audio]
+audiofx project export project.json --format rpp|als --out FILE [--audio-dir DIR] [--mix WAV]
+
+audiofx plugin status [--json]
+audiofx plugin measure binding.json [--json] [--out FILE]
+
+audiofx stats panel.json [--bootstrap N] [--json] [--out FILE]
 ```
 
 真实听评数据格式（`--real-panel`）：
@@ -161,6 +189,15 @@ audiofx serve [--host 0.0.0.0] [--port 8000]
 
 `GET /api/modules` · `POST /api/run` · `GET /api/wav/{stamp}/{name}` · `GET /api/report/{stamp}` · `GET /api/panel-template`
 
+新增：
+
+- `GET /api/project/templates`
+- `POST /api/project/run` → 渲染并验证多轨工程，可选输出 WAV/报告
+- `GET /api/project/mix/{stamp}`
+- `POST /api/project/export/{rpp|als}` → 下载 DAW 工程
+- `POST /api/stats` → Bradley–Terry + ANOVA
+- `GET /api/plugin/status` → 宿主与格式可用性
+
 `POST /api/run` 请求体：
 
 ```json
@@ -179,6 +216,10 @@ audiofx serve [--host 0.0.0.0] [--port 8000]
 | [MODULES.md](docs/MODULES.md) | 24 个模块参数与算法元数据 |
 | [API.md](docs/API.md) | HTTP 接口与生产化注意事项 |
 | [EXTERNAL_CATALOG.md](docs/EXTERNAL_CATALOG.md) | 真实开源 JSON 的来源、许可、归一化与绑定边界 |
+| [PLUGIN_HOST.md](docs/PLUGIN_HOST.md) | VST3/AU 宿主、绑定文件、五组探针、失败边界 |
+| [PROJECTS.md](docs/PROJECTS.md) | 多轨/总线模型、三套模板、分层余量、并行 send、验收口径 |
+| [STATS.md](docs/STATS.md) | 听评数据格式、Bradley–Terry、bootstrap、双因素 ANOVA |
+| [DAW_INTEROP.md](docs/DAW_INTEROP.md) | Reaper/Ableton 导出能力、sidecar、互操作边界 |
 | [docs/feishu/](docs/feishu/README.md) | 全部项目文档的飞书 docx 导出镜像与同步清单 |
 
 ## 项目结构
@@ -193,25 +234,29 @@ audiofx_copilot/
 ├── validate.py    # 客观验证与阈值
 ├── perceive.py    # 听评协议、门控、ABX、排名
 ├── external.py    # 真实开源目录导入（PiPedal LV2 JSON）
+├── plugin_host.py # pedalboard 宿主、插件绑定、五组探针测量
+├── project.py     # 多轨/总线/并行 send、模板、分层预算、工程渲染
+├── stats.py       # Bradley–Terry、bootstrap、双因素 ANOVA
+├── daw.py         # Reaper .rpp / Ableton .als 导出与回读
 ├── adjust.py      # 失败项 → 参数动作
 ├── pipeline.py    # 设计→预算→验证→校准→修正→听评→推荐
 ├── report.py      # Markdown/HTML + 图表
 ├── cli.py / api.py / web/index.html
-tests/             # 26 项核心测试
+tests/             # 45 项测试（26 核心 + 19 roadmap）
 docs/              # 架构、模块、余量、评估协议、API、演示报告
 docs/feishu/       # 飞书 docx 导出镜像 + FEISHU_MANIFEST.json + 同步脚本说明
-examples/          # 快速上手、外部模块 manifest、听评模板
+examples/          # 快速上手、外部模块 manifest、听评模板、三套多轨工程、VST3 绑定
 scripts/build_demo.py
-scripts/sync_feishu_docs.py   # 从飞书导出全部文档回 docs/feishu/
 data/external/pipedal/   # 4 条真实样例 + SOURCE + MIT 许可
 ```
 
 ## 可复现性
 
 ```bash
-pytest -q                      # 26 passed
+pytest -q                      # 45 passed
 python scripts/build_demo.py   # 生成 docs/demo/* 报告与四类图表
-pytest -q                      # 26 passed
+python scripts/build_roadmap_demo.py  # 多轨工程 + DAW + 统计 + 插件状态
+pytest -q                      # 45 passed
 ```
 
 GitHub Actions 在 Python 3.10 / 3.11 / 3.12 上跑测试，并单独重建设演示报告，检查三份 Markdown 与验证矩阵图表是否生成。真实目录测试直接读仓库内 4 条样例，不依赖网络；完整目录由 `scripts/fetch_external_catalog.py` 按需抓取。
@@ -221,14 +266,17 @@ GitHub Actions 在 Python 3.10 / 3.11 / 3.12 上跑测试，并单独重建设�
 - 参考 DSP 是教学级近似（tanh 饱和、包络压缩、合成 IR），指标用于**验证流程**，不代表商业插件实测性能。
 - 听评为模拟数据时**只证明流程**，不能当作听感结论；正式评审请导入真实面板。
 - THD 在含时变模块（混响/压缩）时会偏高，报告已注明；LUFS 为 BS.1770 近似实现。
+- 真实插件测量依赖 `pedalboard` 与本机插件；无宿主、无插件、需 GUI 授权的插件会明确失败，不降级、不造假。
+- Ableton `.als` 是结构正确的骨架，Live 可能要求“另存一次”后才完全可编辑；Reaper 不写伪造的 VST FXCHAIN，完整拓扑在 sidecar。
+- 统计结论在小样本下只能作方向性参考；序贯 Type I ANOVA 对因子不平衡与顺序敏感。
 - 工具给出的是**可验证的起点**，不是替代混音师的最终判断。
 
 ## Roadmap
 
-- [ ] 插入真实插件测量（VST3/AU 离线渲染）
-- [ ] 多轨/总线模板与 stem 级并行链路
-- [ ] 听评数据统计增强（偏好模型、多因素方差分析）
-- [ ] 与 DAW 工程文件互通（Reaper/Ableton 工程导出）
+- [x] 插入真实插件测量（VST3/AU 离线渲染）— [PLUGIN_HOST.md](docs/PLUGIN_HOST.md)，`audiofx plugin measure`
+- [x] 多轨/总线模板与 stem 级并行链路 — [PROJECTS.md](docs/PROJECTS.md)，`audiofx project render`
+- [x] 听评数据统计增强（偏好模型、多因素方差分析）— [STATS.md](docs/STATS.md)，`audiofx stats`
+- [x] 与 DAW 工程文件互通（Reaper/Ableton 工程导出）— [DAW_INTEROP.md](docs/DAW_INTEROP.md)，`audiofx project export`
 
 ## License
 

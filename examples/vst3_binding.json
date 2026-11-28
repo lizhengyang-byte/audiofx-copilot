@@ -1,0 +1,14 @@
+{
+  "id": "plugin.vendor_eq",
+  "name": "Vendor EQ",
+  "path": "/absolute/path/to/VendorEQ.vst3",
+  "plugin_name": "Vendor EQ",
+  "axis": "timbre",
+  "family": "tone-shaping",
+  "summary": "真实 VST3 插件；加载后由 audiofx plugin measure 实测元数据",
+  "tags": ["vst3", "external"],
+  "params": [
+    {"key": "Gain", "label": "Gain", "minimum": -12, "maximum": 12, "default": 0, "unit": "dB"},
+    {"key": "Frequency", "label": "Frequency", "minimum": 20, "maximum": 20000, "default": 1000, "unit": "Hz"}
+  ]
+}

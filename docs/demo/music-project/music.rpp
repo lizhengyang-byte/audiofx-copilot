@@ -1,0 +1,127 @@
+<REAPER_PROJECT 0.1 "7.0" 200
+  RIPPLE 0
+  SAMPLERATE 48000 0 0
+  PROJECT_NAME "Music · 鼓/贝斯/人声"
+  <PROJNOTES
+    |AudioFX Copilot · Music · 鼓/贝斯/人声
+    |FX 拓扑见同名 .audiofx.json；本工程只承载轨道、电平与音频摆放。
+  >
+  <TRACK
+    TRACKID {AFX-f97b2aa4}
+    NAME "Mix bus (bus)"
+    PEAKCOL 16576
+    VOLPAN 1 0 1 -1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 1 1
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.67 0.5 1 0.5 0 0 0
+    FIXEDLANES 9 0 0 0 0
+  >
+  <TRACK
+    TRACKID {1CE8657F-E1AC-583C-8552-27AAADDB1EF9}
+    NAME "Drums"
+    PEAKCOL 16576
+    VOLPAN 1 0 1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 0 0
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.67 0.5 1 0.5 0 0 0
+    <ITEM
+      POSITION 0
+      LENGTH 4
+      SNAP 0 0 0
+      NAME "Drums item"
+      VOLPAN 1 0 1 -1
+      SOFFS 0 4
+      <SOURCE WAVE
+        FILE "/home/user/Doubao/chats/38456871010494722/audiofx-copilot/docs/demo/music-project/stems/drums.wav"
+      >
+    >
+    <NOTES
+      |chain: timbre.lowcut -> timbre.transient -> timbre.saturation -> spatial.width
+      |sends: none
+    >
+  >
+  <TRACK
+    TRACKID {30FA9266-C6EC-54FB-A719-6B0B4ACE0E8E}
+    NAME "Bass"
+    PEAKCOL 16576
+    VOLPAN 0.794328 0 1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 0 0
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.67 0.5 1 0.5 0 0 0
+    <ITEM
+      POSITION 0
+      LENGTH 4
+      SNAP 0 0 0
+      NAME "Bass item"
+      VOLPAN 1 0 1 -1
+      SOFFS 0 4
+      <SOURCE WAVE
+        FILE "/home/user/Doubao/chats/38456871010494722/audiofx-copilot/docs/demo/music-project/stems/bass.wav"
+      >
+    >
+    <NOTES
+      |chain: timbre.lowcut -> dynamics.compressor -> spatial.monobass
+      |sends: none
+    >
+  >
+  <TRACK
+    TRACKID {24129081-617D-5576-9B72-846FCB6030F7}
+    NAME "Vocal"
+    PEAKCOL 16576
+    VOLPAN 1 0 1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 0 0
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.67 0.5 1 0.5 0 0 0
+    <ITEM
+      POSITION 0
+      LENGTH 4
+      SNAP 0 0 0
+      NAME "Vocal item"
+      VOLPAN 1 0 1 -1
+      SOFFS 0 4
+      <SOURCE WAVE
+        FILE "/home/user/Doubao/chats/38456871010494722/audiofx-copilot/docs/demo/music-project/stems/vocal.wav"
+      >
+    >
+    <NOTES
+      |chain: timbre.lowcut -> timbre.presence -> dynamics.compressor -> spatial.plate
+      |sends: none
+    >
+  >
+  <TRACK
+    TRACKID {11C48AE5-76C8-5928-9304-366BA26B5494}
+    NAME ""
+    PEAKCOL 16576
+    VOLPAN 1 0 1 -1
+    MUTESOLO 1 0 0
+    ISBUS 2 -1
+  >
+  <TRACK
+    TRACKID {F97B2AA4-EE62-5142-ADEE-ECEB6A0BCDB1}
+    NAME "MIX (print)"
+    PEAKCOL 16576
+    VOLPAN 1 0 1 -1
+    MUTESOLO 0 0 0
+    ISBUS 0 0
+    <ITEM
+      POSITION 0
+      LENGTH 4
+      NAME "mix"
+      <SOURCE WAVE
+        FILE "/home/user/Doubao/chats/38456871010494722/audiofx-copilot/docs/demo/music-project/mix.wav"
+      >
+    >
+  >
+>

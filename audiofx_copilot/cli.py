@@ -21,9 +21,17 @@ from .external import AXIS_ZH, CatalogError, load_pipedal_catalog
 from .pipeline import Pipeline, PipelineConfig
 from .report import write_report
 from .perceive import PanelData
+from .project import (build_template, load_project, render_project, save_project,
+                      template_names, write_project_outputs)
+from .daw import export_daw
+from .stats import analyze, load_data
 
 app = typer.Typer(add_completion=False, help="AudioFX Copilot — 音效链路 AI 辅助设计与验证工具")
 console = Console()
+project_app = typer.Typer(help="多轨/总线项目：模板、渲染、DAW 导出")
+plugin_app = typer.Typer(help="真实 VST3/AU 插件离线测量")
+app.add_typer(project_app, name="project")
+app.add_typer(plugin_app, name="plugin")
 
 
 @app.command("modules")
@@ -193,6 +201,114 @@ def evaluate(chain_path: Path = typer.Argument(..., help="自定义链路 JSON�
             console.print(f"  [red]失败[/red] {f.label}: {f.value}{f.unit} (阈值 {f.limit})")
     if cand.perceptual:
         console.print(f"听评（模拟）：{cand.perceptual.overall:.2f}/5")
+
+
+@project_app.command("templates")
+def project_templates():
+    """列出可用的多轨模板。"""
+    for name in template_names():
+        console.print(f"[bold]{name}[/bold]  {build_template(name, seconds=1).name}")
+
+
+@project_app.command("init")
+def project_init(template: str = typer.Option("music", help="podcast / music / parallel-vocal"),
+                 out: Path = typer.Option(Path("project.json")),
+                 seconds: float = typer.Option(4.0)):
+    """把模板写成可编辑的 project.json。"""
+    project = build_template(template, seconds=seconds)
+    save_project(project, out)
+    console.print(f"已写入 [green]{out}[/green] · {len(project.tracks)} 轨 / {len(project.buses)} 总线")
+
+
+@project_app.command("render")
+def project_render(project_path: Path = typer.Argument(..., help="project.json"),
+                   out: Path = typer.Option(Path("runs"), help="输出目录"),
+                   report: bool = typer.Option(True, "--report/--no-report")):
+    """渲染整个多轨项目：逐轨预算 → 总线 → 主总线校准 → 整体验证。"""
+    project = load_project(project_path)
+    result = render_project(project)
+    for line in result.log:
+        console.print(line)
+    v = result.validation
+    table = Table(title=f"多轨验证 · {project.name}")
+    for col in ("检查", "结果", "实测", "阈值"):
+        table.add_column(col)
+    for c in v.checks:
+        table.add_row(c.label, c.status, f"{c.value} {c.unit}", f"{c.limit} {c.unit}")
+    console.print(table)
+    if report:
+        paths = write_project_outputs(result, out, project_path)
+        console.print(f"[green]混音[/green] {paths['mix']}  |  报告 {paths['markdown']}")
+
+
+@project_app.command("export")
+def project_export(project_path: Path = typer.Argument(..., help="project.json"),
+                   fmt: str = typer.Option("rpp", "--format", help="rpp / als"),
+                   run_dir: Optional[Path] = typer.Option(None, help="包含 mix.wav 与 stems/ 的运行目录"),
+                   out: Optional[Path] = typer.Option(None, help="输出工程文件路径")):
+    """导出 Reaper .RPP 或 Ableton .als（附带 FX 拓扑 sidecar）。"""
+    project = load_project(project_path)
+    stems = (run_dir / "stems") if run_dir else None
+    mix = (run_dir / "mix.wav") if run_dir else None
+    target = out or (run_dir / f"{project.name}.{fmt}" if run_dir else Path(f"{project.name}.{fmt}"))
+    path = export_daw(project, fmt, target, audio_dir=stems, mix_path=mix)
+    console.print(f"[green]已导出[/green] {path} · sidecar {path.with_suffix('.audiofx.json')}")
+
+
+@plugin_app.command("status")
+def plugin_status():
+    """检查本机是否有可用的离线插件宿主。"""
+    from .plugin_host import host_status
+    st = host_status()
+    console.print_json(json.dumps(st.to_dict(), ensure_ascii=False))
+
+
+@plugin_app.command("measure")
+def plugin_measure(binding_path: Path = typer.Argument(..., help="插件绑定 JSON"),
+                   sr: int = typer.Option(48000),
+                   out: Optional[Path] = typer.Option(None, "--out", help="写出 ModuleSpec JSON")):
+    """加载真实插件并测量，生成可注册的 ModuleSpec。无宿主时明确失败。"""
+    from .plugin_host import PluginBinding, PluginHostUnavailable, measure_binding
+    try:
+        spec = measure_binding(PluginBinding.load(binding_path), sr=sr)
+    except PluginHostUnavailable as exc:
+        console.print(f"[red]不可用[/red] {exc}")
+        raise typer.Exit(1)
+    payload = spec.to_dict()
+    console.print_json(json.dumps(payload, ensure_ascii=False))
+    if out:
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+        console.print(f"已写入 {out}")
+
+
+@app.command("stats")
+def stats_cmd(panel_path: Path = typer.Argument(..., help="听评 JSON（candidates 或 rows）"),
+              bootstrap: int = typer.Option(500, help="排名概率 bootstrap 次数"),
+              json_out: Optional[Path] = typer.Option(None, "--json-out")):
+    """Bradley–Terry 偏好模型 + 多因素方差分析。"""
+    result = analyze(json.loads(panel_path.read_text(encoding="utf-8")), bootstrap=bootstrap)
+    table = Table(title="偏好模型（Bradley–Terry）")
+    for col in ("候选", "均值", "95% CI", "强度", "SE", "第一名概率"):
+        table.add_column(col)
+    for d in sorted(result["descriptives"], key=lambda x: -x["strength"]):
+        table.add_row(d["candidate"], f"{d['mean']:.2f}", f"±{d['ci95']:.2f}",
+                      f"{d['strength']:.2f}", f"{d['strength_se']:.2f}",
+                      f"{d['rank_probability']:.0%}")
+    console.print(table)
+    anova = result["anova"]
+    at = Table(title=f"方差分析（{anova['design']}）")
+    for col in ("项", "SS", "df", "F", "p", "偏 η²"):
+        at.add_column(col)
+    for t in anova["terms"]:
+        at.add_row(t["term"], f"{t['ss']:.3f}", str(t["df"]), f"{t['F']:.2f}",
+                   f"{t['p']:.4f}", f"{t['partial_eta_sq']:.3f}")
+    console.print(at)
+    console.print(f"[dim]{result['note']} · n={result['n_listeners']} 听评人 / {result['n_candidates']} 候选[/dim]")
+    if json_out:
+        json_out.parent.mkdir(parents=True, exist_ok=True)
+        json_out.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+        console.print(f"已写入 {json_out}")
 
 
 @app.command("serve")

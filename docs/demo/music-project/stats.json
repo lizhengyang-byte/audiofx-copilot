@@ -1,0 +1,122 @@
+{
+  "n_listeners": 8,
+  "n_candidates": 3,
+  "n_rows": 48,
+  "factors": [
+    "condition"
+  ],
+  "wins": [
+    [
+      0.0,
+      8.0,
+      8.0
+    ],
+    [
+      0.0,
+      0.0,
+      8.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "candidates": [
+    "cand-a",
+    "cand-b",
+    "cand-c"
+  ],
+  "bradley_terry": {
+    "log_likelihood": -6.401,
+    "iterations": 121,
+    "warning": null
+  },
+  "descriptives": [
+    {
+      "candidate": "cand-a",
+      "n": 16,
+      "mean": 4.49,
+      "ci95": 0.11,
+      "sd": 0.22,
+      "strength": 2.673,
+      "strength_se": 0.749,
+      "rank_probability": 1.0
+    },
+    {
+      "candidate": "cand-b",
+      "n": 16,
+      "mean": 3.79,
+      "ci95": 0.11,
+      "sd": 0.22,
+      "strength": 0.294,
+      "strength_se": 0.526,
+      "rank_probability": 0.0
+    },
+    {
+      "candidate": "cand-c",
+      "n": 16,
+      "mean": 3.09,
+      "ci95": 0.11,
+      "sd": 0.22,
+      "strength": 0.032,
+      "strength_se": 0.637,
+      "rank_probability": 0.0
+    }
+  ],
+  "anova": {
+    "design": "two-way Type I",
+    "factors": [
+      "candidate",
+      "condition"
+    ],
+    "levels": {
+      "candidate": [
+        "cand-a",
+        "cand-b",
+        "cand-c"
+      ],
+      "condition": [
+        "headphones",
+        "speaker"
+      ]
+    },
+    "n": 48,
+    "residual": {
+      "ss": 1.6931250000000002,
+      "df": 42,
+      "ms": 0.04031250000000001
+    },
+    "terms": [
+      {
+        "term": "candidate",
+        "ss": 15.679999999999998,
+        "df": 2,
+        "ms": 7.839999999999999,
+        "F": 194.4806201550387,
+        "p": 5.821469642372514e-22,
+        "partial_eta_sq": 0.9025434399395618
+      },
+      {
+        "term": "condition",
+        "ss": 0.4800000000000002,
+        "df": 1,
+        "ms": 0.4800000000000002,
+        "F": 11.90697674418605,
+        "p": 0.0012868167481189605,
+        "partial_eta_sq": 0.2208800690250216
+      },
+      {
+        "term": "candidate:condition",
+        "ss": 0.0,
+        "df": 2,
+        "ms": 0.0,
+        "F": 0.0,
+        "p": 1.0,
+        "partial_eta_sq": 0.0
+      }
+    ],
+    "note": "Type I（序贯）平方和；平衡设计下与平衡 ANOVA 一致"
+  },
+  "note": "偏好模型基于听评人两两比较（同分弃权）；ANOVA 为序贯 Type I。"
+}

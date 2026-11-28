@@ -20,6 +20,10 @@ from .external import CatalogError, load_pipedal_catalog
 from .signals import make_stem
 from .pipeline import Pipeline, PipelineConfig
 from .report import write_report
+from .project import (build_template, project_from_dict, render_project, template_names,
+                      write_project_outputs)
+from .daw import export_daw
+from .stats import analyze
 
 WEB_DIR = Path(__file__).parent / "web"
 RUNS_DIR = Path(os.environ.get("AUDIOFX_RUNS", "runs"))
@@ -40,6 +44,16 @@ class EvalRequest(BaseModel):
     seconds: float = Field(4.0, ge=1.0, le=12.0)
     nodes: List[CustomNode]
     simulated_listening: bool = True
+
+
+class ProjectRequest(BaseModel):
+    project: Dict
+    render_audio: bool = False
+
+
+class StatsRequest(BaseModel):
+    data: Dict
+    bootstrap: int = Field(500, ge=20, le=2000)
 
 
 class RunRequest(BaseModel):
@@ -95,6 +109,65 @@ def external_catalog(axis: Optional[str] = None, q: Optional[str] = None, full: 
     return {"source": cat.source, "summary": cat.summary(),
             "filtered": len(items),
             "entries": [e.to_dict() for e in items]}
+
+
+@app.get("/api/project/templates")
+def project_templates():
+    return {"templates": [{"name": n, "title": build_template(n, seconds=1).name}
+                          for n in template_names()]}
+
+
+@app.post("/api/project/run")
+def project_run(req: ProjectRequest):
+    """Render and validate a multi-track project; optional WAV/report output."""
+    try:
+        project = project_from_dict(req.project)
+        result = render_project(project)
+    except (KeyError, ValueError) as exc:
+        raise HTTPException(400, str(exc))
+    payload = result.to_dict()
+    if req.render_audio:
+        paths = write_project_outputs(result, RUNS_DIR)
+        payload["mix_url"] = f"/api/project/mix/{result.stamp}"
+        payload["report_path"] = paths["markdown"]
+    return payload
+
+
+@app.get("/api/project/mix/{stamp}")
+def project_mix(stamp: str):
+    path = RUNS_DIR / f"project-{stamp}" / "mix.wav"
+    if not path.exists():
+        raise HTTPException(404, "mix not found")
+    return FileResponse(str(path), media_type="audio/wav", filename="mix.wav")
+
+
+@app.post("/api/project/export/{fmt}")
+def project_export(fmt: str, req: ProjectRequest):
+    if fmt not in ("rpp", "als"):
+        raise HTTPException(400, "fmt must be rpp or als")
+    try:
+        project = project_from_dict(req.project)
+    except (KeyError, ValueError) as exc:
+        raise HTTPException(400, str(exc))
+    RUNS_DIR.mkdir(parents=True, exist_ok=True)
+    target = RUNS_DIR / f"{project.name}.{fmt}"
+    path = export_daw(project, fmt, target, audio_dir=RUNS_DIR / "stems", mix_path=RUNS_DIR / "mix.wav")
+    return FileResponse(str(path), filename=path.name,
+                        media_type="application/octet-stream")
+
+
+@app.post("/api/stats")
+def stats(req: StatsRequest):
+    try:
+        return analyze(req.data, bootstrap=req.bootstrap)
+    except (KeyError, ValueError) as exc:
+        raise HTTPException(400, str(exc))
+
+
+@app.get("/api/plugin/status")
+def plugin_status():
+    from .plugin_host import host_status
+    return host_status().to_dict()
 
 
 @app.post("/api/run")

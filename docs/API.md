@@ -25,7 +25,7 @@
 }
 ```
 
-### `GET /api/catalog[?axis=timbre|dynamics|spatial][&full=true][&q=...]`
+### `GET /api/catalog[?axis=timbre|dynamics|spatial][&q=...]`
 
 真实开源插件目录（PiPedal / LV2）。默认返回仓库内 4 条真实样例（音色 1、动态 1、空间 2）；抓取完整目录后可用 `full=true` 返回 75 条。条目只含元数据与插件声明的参数范围，`renderable=false`，绑定 DSP 后才可渲染。
 
@@ -106,12 +106,45 @@
 ### `GET /api/panel-template`
 返回真实听评 JSON 模板，可直接保存后用于 CLI `--real-panel`。
 
+### 多轨工程
+
+`GET /api/project/templates` → `{"templates": [{"name": "music", "title": "..."}]}`
+
+`POST /api/project/run`
+
+```json
+{"project": {"name": "Music", "sample_rate": 48000, "seconds": 4,
+             "tracks": [...], "buses": [...]}, "render_audio": true}
+```
+
+返回 `ProjectResult.to_dict()`：`validation`、`tracks`、`bus_plans`、`master_plan`、`mix_peak_dbtp`。`render_audio=true` 时额外写 `runs/project-<stamp>/` 并返回 `mix_url`、`report_path`。
+
+`GET /api/project/mix/{stamp}` → `mix.wav`
+
+`POST /api/project/export/{rpp|als}`，body 同上（`render_audio` 忽略），返回工程文件流；同名 `.audiofx.json` sidecar 写在 `runs/`。
+
+### 统计
+
+`POST /api/stats`
+
+```json
+{"data": {"rows": [{"listener": "L1", "candidate": "a", "dimension": "overall",
+                    "score": 4.2, "condition": "headphones"}]},
+ "bootstrap": 500}
+```
+
+返回 Bradley–Terry 强度/SE、每题第一名概率、描述统计与双因素 ANOVA。
+
+### 插件
+
+`GET /api/plugin/status` → 宿主可用性、平台、支持的格式、安装提示。
+
 ## 错误
 
 | 状态 | 场景 |
 |---|---|
-| 400 | 非法 axis / 未知 stem / 空链路 |
-| 404 | 音频、报告或未抓取的完整目录 |
+| 400 | 非法 axis / 未知 stem |
+| 404 | 音频或报告不存在 |
 | 500 | 渲染异常（详见服务端日志） |
 
 ## 在生产化时需要补的

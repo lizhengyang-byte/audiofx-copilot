@@ -1,0 +1,157 @@
+{
+  "name": "Vocal · 并行饱和",
+  "sample_rate": 48000,
+  "seconds": 4.0,
+  "intent": "温暖、人声自然、动态克制、并行饱和",
+  "tracks": [
+    {
+      "id": "vocal",
+      "name": "Lead vocal",
+      "stem": "vocal",
+      "audio_path": "",
+      "gain_db": 0.0,
+      "pan": 0.0,
+      "bus": "voice",
+      "chain": {
+        "name": "Lead vocal",
+        "intent": "",
+        "post_gain_db": 0.0,
+        "nodes": [
+          {
+            "uid": "Lead vocal-1",
+            "module_id": "timbre.lowcut",
+            "params": {
+              "cutoff_hz": 85.0,
+              "slope_db_oct": 18
+            },
+            "bypass": false,
+            "trim_db": 0.0,
+            "note": ""
+          },
+          {
+            "uid": "Lead vocal-2",
+            "module_id": "timbre.presence",
+            "params": {
+              "gain_db": 2.5,
+              "freq_hz": 3500,
+              "q": 0.9
+            },
+            "bypass": false,
+            "trim_db": 0.0,
+            "note": ""
+          },
+          {
+            "uid": "Lead vocal-3",
+            "module_id": "timbre.deesser",
+            "params": {
+              "threshold_db": -26.0,
+              "ratio": 3,
+              "freq_hz": 6000
+            },
+            "bypass": false,
+            "trim_db": 0.0,
+            "note": ""
+          }
+        ]
+      },
+      "sends": [
+        {
+          "name": "Parallel saturation",
+          "gain_db": -8.0,
+          "mix": 0.6,
+          "note": "重驱动饱和支路，只混入 60%，用于增加密度而不抬高干声峰值",
+          "chain": {
+            "name": "Parallel saturation",
+            "intent": "",
+            "post_gain_db": 0.0,
+            "nodes": [
+              {
+                "uid": "Parallel saturation-1",
+                "module_id": "timbre.saturation",
+                "params": {
+                  "drive_db": 8.0,
+                  "mix": 0.7,
+                  "asymmetry": 0.08
+                },
+                "bypass": false,
+                "trim_db": 0.0,
+                "note": ""
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "buses": [
+    {
+      "id": "voice",
+      "name": "Voice bus",
+      "input_gain_db": 0.0,
+      "chain": {
+        "name": "Voice bus",
+        "intent": "",
+        "post_gain_db": 0.0,
+        "nodes": [
+          {
+            "uid": "Voice bus-1",
+            "module_id": "dynamics.compressor",
+            "params": {
+              "threshold_db": -20.0,
+              "ratio": 3.0,
+              "attack_ms": 12,
+              "release_ms": 220,
+              "makeup_db": 2.0,
+              "knee_db": 6
+            },
+            "bypass": false,
+            "trim_db": 0.0,
+            "note": ""
+          },
+          {
+            "uid": "Voice bus-2",
+            "module_id": "spatial.monobass",
+            "params": {
+              "freq_hz": 130.0,
+              "slope_db_oct": 12
+            },
+            "bypass": false,
+            "trim_db": 0.0,
+            "note": ""
+          },
+          {
+            "uid": "Voice bus-3",
+            "module_id": "dynamics.limiter",
+            "params": {
+              "ceiling_db": -1.0,
+              "release_ms": 180,
+              "lookahead_ms": 2.0
+            },
+            "bypass": false,
+            "trim_db": 0.0,
+            "note": ""
+          }
+        ]
+      }
+    }
+  ],
+  "master_chain": {
+    "name": "Master",
+    "intent": "parallel",
+    "post_gain_db": 0.0,
+    "nodes": [
+      {
+        "uid": "Master-1",
+        "module_id": "dynamics.limiter",
+        "params": {
+          "ceiling_db": -1.0,
+          "release_ms": 180.0,
+          "lookahead_ms": 2.0
+        },
+        "bypass": false,
+        "trim_db": 0.0,
+        "note": ""
+      }
+    ]
+  }
+}

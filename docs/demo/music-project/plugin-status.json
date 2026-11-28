@@ -1,0 +1,10 @@
+{
+  "available": false,
+  "backend": "pedalboard",
+  "platform": "Linux",
+  "formats": [
+    "VST3"
+  ],
+  "detail": "未安装 pedalboard；运行 `pip install -e \".[plugins]\"` 后可用",
+  "version": ""
+}

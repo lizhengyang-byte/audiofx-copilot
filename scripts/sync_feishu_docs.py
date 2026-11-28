@@ -54,7 +54,7 @@ def main() -> None:
     # Feishu export rewrites a relative link to a fake root host.
     for md in MIRROR.glob("*.md"):
         text = md.read_text(encoding="utf-8")
-        text = text.replace("](" + "https://EXTERNAL_CATALOG.md)", "](../EXTERNAL_CATALOG.md)")
+        text = text.replace("](https://EXTERNAL_CATALOG.md)", "](../EXTERNAL_CATALOG.md)")
         md.write_text(text, encoding="utf-8")
     print(f"synced {1 + len(meta['documents'])} Feishu docs into {MIRROR}")
 

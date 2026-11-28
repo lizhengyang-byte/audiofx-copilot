@@ -9,9 +9,33 @@
     "audio_outputs": 1,
     "description": "...",
     "controls": [
-      {"name": "DRIVE", "symbol": "DRIVE", "min_value": 0, "max_value": 1, "default_value": 0.5, "is_logarithmic": false, "integer_property": false},
-      {"name": "LEVEL", "symbol": "LEVEL", "min_value": -20, "max_value": 12, "default_value": -2, "is_logarithmic": false, "integer_property": false},
-      {"name": "TONE", "symbol": "TONE", "min_value": 0, "max_value": 1, "default_value": 0.5, "is_logarithmic": false, "integer_property": false}
+      {
+        "name": "DRIVE",
+        "symbol": "DRIVE",
+        "min_value": 0,
+        "max_value": 1,
+        "default_value": 0.5,
+        "is_logarithmic": false,
+        "integer_property": false
+      },
+      {
+        "name": "LEVEL",
+        "symbol": "LEVEL",
+        "min_value": -20,
+        "max_value": 12,
+        "default_value": -2,
+        "is_logarithmic": false,
+        "integer_property": false
+      },
+      {
+        "name": "TONE",
+        "symbol": "TONE",
+        "min_value": 0,
+        "max_value": 1,
+        "default_value": 0.5,
+        "is_logarithmic": false,
+        "integer_property": false
+      }
     ]
   },
   {
@@ -24,11 +48,51 @@
     "audio_outputs": 1,
     "description": "\"Compression (or more technically Dynamic range compression) is a subtle effect ",
     "controls": [
-      {"name": "RATIO", "symbol": "RATIO", "min_value": 1, "max_value": 20, "default_value": 2, "is_logarithmic": false, "integer_property": false},
-      {"name": "KNEE", "symbol": "KNEE", "min_value": 0, "max_value": 20, "default_value": 3, "is_logarithmic": false, "integer_property": false},
-      {"name": "THRESHOLD", "symbol": "THRESHOLD", "min_value": -96, "max_value": 10, "default_value": -20, "is_logarithmic": false, "integer_property": false},
-      {"name": "RELEASE", "symbol": "RELEASE", "min_value": 0, "max_value": 10, "default_value": 0.5, "is_logarithmic": false, "integer_property": false},
-      {"name": "ATTACK", "symbol": "ATTACK", "min_value": 0, "max_value": 1, "default_value": 0.00200000009, "is_logarithmic": false, "integer_property": false}
+      {
+        "name": "RATIO",
+        "symbol": "RATIO",
+        "min_value": 1,
+        "max_value": 20,
+        "default_value": 2,
+        "is_logarithmic": false,
+        "integer_property": false
+      },
+      {
+        "name": "KNEE",
+        "symbol": "KNEE",
+        "min_value": 0,
+        "max_value": 20,
+        "default_value": 3,
+        "is_logarithmic": false,
+        "integer_property": false
+      },
+      {
+        "name": "THRESHOLD",
+        "symbol": "THRESHOLD",
+        "min_value": -96,
+        "max_value": 10,
+        "default_value": -20,
+        "is_logarithmic": false,
+        "integer_property": false
+      },
+      {
+        "name": "RELEASE",
+        "symbol": "RELEASE",
+        "min_value": 0,
+        "max_value": 10,
+        "default_value": 0.5,
+        "is_logarithmic": false,
+        "integer_property": false
+      },
+      {
+        "name": "ATTACK",
+        "symbol": "ATTACK",
+        "min_value": 0,
+        "max_value": 1,
+        "default_value": 0.00200000009,
+        "is_logarithmic": false,
+        "integer_property": false
+      }
     ]
   },
   {
@@ -41,13 +105,69 @@
     "audio_outputs": 2,
     "description": "A stereo delay plugin with independent delay time and delay gain for each channe",
     "controls": [
-      {"name": "Mode", "symbol": "mode", "min_value": 0, "max_value": 1, "default_value": 0, "is_logarithmic": false, "integer_property": true},
-      {"name": "R Level", "symbol": "level_r", "min_value": -20, "max_value": 20, "default_value": -10, "is_logarithmic": false, "integer_property": false},
-      {"name": "R Time", "symbol": "timt_r", "min_value": 1, "max_value": 5000, "default_value": 1000, "is_logarithmic": false, "integer_property": false},
-      {"name": "L Level", "symbol": "level_l", "min_value": -20, "max_value": 20, "default_value": -10, "is_logarithmic": false, "integer_property": false},
-      {"name": "L Time", "symbol": "timt_l", "min_value": 1, "max_value": 5000, "default_value": 1000, "is_logarithmic": false, "integer_property": false},
-      {"name": "LFO", "symbol": "lfo", "min_value": 0.200000003, "max_value": 5, "default_value": 0.200000003, "is_logarithmic": false, "integer_property": false},
-      {"name": "Link (L+R)", "symbol": "link", "min_value": 0, "max_value": 1, "default_value": 0, "is_logarithmic": false, "integer_property": false}
+      {
+        "name": "Mode",
+        "symbol": "mode",
+        "min_value": 0,
+        "max_value": 1,
+        "default_value": 0,
+        "is_logarithmic": false,
+        "integer_property": true
+      },
+      {
+        "name": "R Level",
+        "symbol": "level_r",
+        "min_value": -20,
+        "max_value": 20,
+        "default_value": -10,
+        "is_logarithmic": false,
+        "integer_property": false
+      },
+      {
+        "name": "R Time",
+        "symbol": "timt_r",
+        "min_value": 1,
+        "max_value": 5000,
+        "default_value": 1000,
+        "is_logarithmic": false,
+        "integer_property": false
+      },
+      {
+        "name": "L Level",
+        "symbol": "level_l",
+        "min_value": -20,
+        "max_value": 20,
+        "default_value": -10,
+        "is_logarithmic": false,
+        "integer_property": false
+      },
+      {
+        "name": "L Time",
+        "symbol": "timt_l",
+        "min_value": 1,
+        "max_value": 5000,
+        "default_value": 1000,
+        "is_logarithmic": false,
+        "integer_property": false
+      },
+      {
+        "name": "LFO",
+        "symbol": "lfo",
+        "min_value": 0.200000003,
+        "max_value": 5,
+        "default_value": 0.200000003,
+        "is_logarithmic": false,
+        "integer_property": false
+      },
+      {
+        "name": "Link (L+R)",
+        "symbol": "link",
+        "min_value": 0,
+        "max_value": 1,
+        "default_value": 0,
+        "is_logarithmic": false,
+        "integer_property": false
+      }
     ]
   },
   {
@@ -60,11 +180,51 @@
     "audio_outputs": 2,
     "description": "\"A Reverb simulates the component of sound that results from reflections from su",
     "controls": [
-      {"name": "Dry/Wet", "symbol": "dry_wet", "min_value": 0, "max_value": 100, "default_value": 50, "is_logarithmic": false, "integer_property": false},
-      {"name": "LFO", "symbol": "lfo", "min_value": 0.200000003, "max_value": 5, "default_value": 0.200000003, "is_logarithmic": false, "integer_property": false},
-      {"name": "Roomsize", "symbol": "roomsize", "min_value": 0, "max_value": 1, "default_value": 0.5, "is_logarithmic": false, "integer_property": false},
-      {"name": "Damp", "symbol": "damp", "min_value": 0, "max_value": 1, "default_value": 0.200000003, "is_logarithmic": false, "integer_property": false},
-      {"name": "Mode", "symbol": "mode", "min_value": 0, "max_value": 1, "default_value": 0, "is_logarithmic": false, "integer_property": true}
+      {
+        "name": "Dry/Wet",
+        "symbol": "dry_wet",
+        "min_value": 0,
+        "max_value": 100,
+        "default_value": 50,
+        "is_logarithmic": false,
+        "integer_property": false
+      },
+      {
+        "name": "LFO",
+        "symbol": "lfo",
+        "min_value": 0.200000003,
+        "max_value": 5,
+        "default_value": 0.200000003,
+        "is_logarithmic": false,
+        "integer_property": false
+      },
+      {
+        "name": "Roomsize",
+        "symbol": "roomsize",
+        "min_value": 0,
+        "max_value": 1,
+        "default_value": 0.5,
+        "is_logarithmic": false,
+        "integer_property": false
+      },
+      {
+        "name": "Damp",
+        "symbol": "damp",
+        "min_value": 0,
+        "max_value": 1,
+        "default_value": 0.200000003,
+        "is_logarithmic": false,
+        "integer_property": false
+      },
+      {
+        "name": "Mode",
+        "symbol": "mode",
+        "min_value": 0,
+        "max_value": 1,
+        "default_value": 0,
+        "is_logarithmic": false,
+        "integer_property": true
+      }
     ]
   }
 ]

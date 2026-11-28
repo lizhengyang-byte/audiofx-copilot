@@ -446,6 +446,9 @@ PROCESSORS = {
 
 
 def render_node(x: np.ndarray, sr: float, spec, params: dict) -> np.ndarray:
+    if getattr(spec, "backend", "native") == "plugin":
+        from .plugin_host import render_with_binding
+        return render_with_binding(spec.binding, to_stereo(x), int(sr), params)
     fn = PROCESSORS.get(spec.dsp)
     if fn is None:
         raise KeyError(f"no processor registered for dsp={spec.dsp!r} (module {spec.id})")

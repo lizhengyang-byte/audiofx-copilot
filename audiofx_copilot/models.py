@@ -63,6 +63,11 @@ class ModuleSpec:
     cpu_cost: float = 1.0              # relative realtime cost
     dsp: str = ""                      # processor key used by dsp.render_node
     tags: List[str] = field(default_factory=list)
+    # Optional external host binding (VST3/AU).  Native reference modules leave
+    # these empty; a bound plugin module carries the host path and parameter
+    # mapping so the renderer and the fingerprint can see exactly what ran.
+    backend: str = "native"            # native | plugin
+    binding: Dict[str, Any] = field(default_factory=dict)
 
     def param(self, key: str) -> ParamSpec:
         for p in self.params:
