@@ -2,7 +2,7 @@
   "repo": "https://github.com/lizhengyang-byte/audiofx-copilot",
   "feishu_folder": "https://my.feishu.cn/drive/folder/Bp23fy4LplsRSxdKNaccNSgXnFc",
   "exported_at": "2026-11-28",
-  "source_revision": 17,
+  "source_revision": 18,
   "note": "Feishu docx exports, committed as GitHub mirror. Local Markdown under docs/ remains the editable source; re-export after editing Feishu.",
   "documents": [
     {
@@ -81,6 +81,34 @@
       "token": "Gu40dMuSvovkxSxXgOlc8nvmn6c",
       "url": "https://my.feishu.cn/docx/Gu40dMuSvovkxSxXgOlc8nvmn6c",
       "exported_file": "docs/feishu/11-demo-podcast-lowlatency.md"
+    },
+    {
+      "path": "docs/PLUGIN_HOST.md",
+      "title": "12 插件宿主（PLUGIN_HOST）",
+      "token": "Mu4tdhIWcoMPH7x9v1WcU7WYnkf",
+      "url": "https://my.feishu.cn/docx/Mu4tdhIWcoMPH7x9v1WcU7WYnkf",
+      "exported_file": "docs/feishu/12-plugin-host.md"
+    },
+    {
+      "path": "docs/PROJECTS.md",
+      "title": "13 多轨工程（PROJECTS）",
+      "token": "Ps84di8IvooDiRxomoOcofpHnVg",
+      "url": "https://my.feishu.cn/docx/Ps84di8IvooDiRxomoOcofpHnVg",
+      "exported_file": "docs/feishu/13-projects.md"
+    },
+    {
+      "path": "docs/STATS.md",
+      "title": "14 听评统计（STATS）",
+      "token": "VMRydxSegoqQwuxc5rJc4EWjnkO",
+      "url": "https://my.feishu.cn/docx/VMRydxSegoqQwuxc5rJc4EWjnkO",
+      "exported_file": "docs/feishu/14-stats.md"
+    },
+    {
+      "path": "docs/DAW_INTEROP.md",
+      "title": "15 DAW 互通（DAW_INTEROP）",
+      "token": "DsCQdrpM3oWrTKx4qvHciZv2nbf",
+      "url": "https://my.feishu.cn/docx/DsCQdrpM3oWrTKx4qvHciZv2nbf",
+      "exported_file": "docs/feishu/15-daw-interop.md"
     }
   ],
   "folder_token": "Bp23fy4LplsRSxdKNaccNSgXnFc",
@@ -89,6 +117,6 @@
     "token": "MpkMdSnU3oOLpBxYvsScAqbCnye",
     "url": "https://my.feishu.cn/docx/MpkMdSnU3oOLpBxYvsScAqbCnye",
     "exported_file": "docs/feishu/00-project-document.md",
-    "revision_id": 17
+    "revision_id": 18
   }
 }

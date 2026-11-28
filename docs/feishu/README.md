@@ -18,6 +18,10 @@
 | [09 演示·电影感鼓组](https://my.feishu.cn/docx/DWcadjkReoyEQVxLWOMcc8gbnWg) | [09-demo-cinematic-drums.md](09-demo-cinematic-drums.md) | `docs/demo/cinematic-drums/report.md` |
 | [10 演示·温暖人声](https://my.feishu.cn/docx/ZFyxdco9coF4KlxZ6JOcLpjsnTE) | [10-demo-warm-vocal.md](10-demo-warm-vocal.md) | `docs/demo/warm-vocal/report.md` |
 | [11 演示·播客低延迟](https://my.feishu.cn/docx/Gu40dMuSvovkxSxXgOlc8nvmn6c) | [11-demo-podcast-lowlatency.md](11-demo-podcast-lowlatency.md) | `docs/demo/podcast-lowlatency/report.md` |
+| [12 插件宿主](https://my.feishu.cn/docx/Mu4tdhIWcoMPH7x9v1WcU7WYnkf) | [12-plugin-host.md](12-plugin-host.md) | `docs/PLUGIN_HOST.md` |
+| [13 多轨工程](https://my.feishu.cn/docx/Ps84di8IvooDiRxomoOcofpHnVg) | [13-projects.md](13-projects.md) | `docs/PROJECTS.md` |
+| [14 听评统计](https://my.feishu.cn/docx/VMRydxSegoqQwuxc5rJc4EWjnkO) | [14-stats.md](14-stats.md) | `docs/STATS.md` |
+| [15 DAW 互通](https://my.feishu.cn/docx/DsCQdrpM3oWrTKx4qvHciZv2nbf) | [15-daw-interop.md](15-daw-interop.md) | `docs/DAW_INTEROP.md` |
 
 飞书文件夹：https://my.feishu.cn/drive/folder/Bp23fy4LplsRSxdKNaccNSgXnFc
 
