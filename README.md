@@ -65,7 +65,8 @@ runs/
 - [播客 · 干净通透且低延迟](docs/demo/podcast-lowlatency/report.md)
 - 报告包含：意图特征、候选对比、逐级余量预算、验证矩阵、听感结果、调整轨迹。每套报告均附四张 SVG 图表（余量预算、验证矩阵、听感雷达、电平对照），可直接在 GitHub 查看。
 
-项目文档（飞书）：https://my.feishu.cn/docx/MpkMdSnU3oOLpBxYvsScAqbCnye
+项目文档（飞书主文档）：https://my.feishu.cn/docx/MpkMdSnU3oOLpBxYvsScAqbCnye  
+飞书文档镜像：https://my.feishu.cn/drive/folder/Bp23fy4LplsRSxdKNaccNSgXnFc
 
 ## 一条命令看闭环
 
@@ -135,7 +136,6 @@ for each stage:
 
 ```text
 audiofx modules [--axis timbre|dynamics|spatial] [--json]
-audiofx catalog [--axis ...] [--q ...] [--full] [--json]
 audiofx design "意图" [--stem ...] [--seconds N] [--json-out candidates.json]
 audiofx run "意图" [--stem ...] [--out runs] [--report/--no-report] [--real-panel panel.json]
 audiofx evaluate examples/custom_chain.json [--stem vocal] [--listen/--no-listen]
@@ -159,7 +159,7 @@ audiofx serve [--host 0.0.0.0] [--port 8000]
 
 ## Web API
 
-`GET /api/modules` · `GET /api/catalog` · `POST /api/run` · `POST /api/evaluate` · `GET /api/wav/{stamp}/{name}` · `GET /api/report/{stamp}` · `GET /api/panel-template`
+`GET /api/modules` · `POST /api/run` · `GET /api/wav/{stamp}/{name}` · `GET /api/report/{stamp}` · `GET /api/panel-template`
 
 `POST /api/run` 请求体：
 
@@ -179,6 +179,7 @@ audiofx serve [--host 0.0.0.0] [--port 8000]
 | [MODULES.md](docs/MODULES.md) | 24 个模块参数与算法元数据 |
 | [API.md](docs/API.md) | HTTP 接口与生产化注意事项 |
 | [EXTERNAL_CATALOG.md](docs/EXTERNAL_CATALOG.md) | 真实开源 JSON 的来源、许可、归一化与绑定边界 |
+| [docs/feishu/](docs/feishu/README.md) | 全部项目文档的飞书 docx 导出镜像与同步清单 |
 
 ## 项目结构
 
@@ -198,9 +199,10 @@ audiofx_copilot/
 ├── cli.py / api.py / web/index.html
 tests/             # 26 项核心测试
 docs/              # 架构、模块、余量、评估协议、API、演示报告
+docs/feishu/       # 飞书 docx 导出镜像 + FEISHU_MANIFEST.json + 同步脚本说明
 examples/          # 快速上手、外部模块 manifest、听评模板
 scripts/build_demo.py
-scripts/fetch_external_catalog.py
+scripts/sync_feishu_docs.py   # 从飞书导出全部文档回 docs/feishu/
 data/external/pipedal/   # 4 条真实样例 + SOURCE + MIT 许可
 ```
 
@@ -212,7 +214,7 @@ python scripts/build_demo.py   # 生成 docs/demo/* 报告与四类图表
 pytest -q                      # 26 passed
 ```
 
-GitHub Actions 在 Python 3.10 / 3.11 / 3.12 上跑测试，并单独重建演示报告，检查三份 Markdown 与验证矩阵图表是否生成。真实目录测试直接读仓库内 4 条样例，不依赖网络；完整目录由 `scripts/fetch_external_catalog.py` 按需抓取。
+GitHub Actions 在 Python 3.10 / 3.11 / 3.12 上跑测试，并单独重建设演示报告，检查三份 Markdown 与验证矩阵图表是否生成。真实目录测试直接读仓库内 4 条样例，不依赖网络；完整目录由 `scripts/fetch_external_catalog.py` 按需抓取。
 
 ## 限制与边界
 
