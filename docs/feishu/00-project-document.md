@@ -12,7 +12,7 @@
 |-|-|-|
 | 音色、动态、空间三方向模块选择 | 24 个参考模块，三方向各 8 个，统一 ModuleSpec 元数据 | audiofx modules --axis spatial；docs/MODULES.md |
 | 链路组合与参数设置 | Node 有序链路，支持自定义 JSON 面板；CLI evaluate 与 API 同走一套预算和门控 | examples/custom_chain.json；POST /api/evaluate |
-| 按算法特性预留信号余量 | 逐级滚动预算：静态增益、正向峰均比、非线性 1.5 dB、限幅信用、非线性级额外下压 | headroom.py；docs/HEADROOM.md；报告余量瀑布图 |
+| 按算法特性预留信号余量 | 逐级滚动预算：静态增益、正向峰均比、非线性 1.5 dB、限幅信用、非线性级额外下压 | headroom.py；docs/HEADROOM.md；报告余量水布图 |
 | 生成可比较的候选方案 | 保守保真、平衡推荐、表现力优先、单声道安全四类候选，同一意图与同一测试信号；渲染后统一校准到 -3 dBTP | candidates.py；pipeline.py 峰值闭环；候选对比表 |
 | 先验证、后听评、可调整复验 | 13 项客观检查先行；未通过时 listen() 抛 GateViolation；失败项映射为参数动作，最多 3 轮 | validate.py、perceive.py、adjust.py；测试 test_gate_blocks_listening |
 
@@ -43,7 +43,7 @@ audiofx serve --port 8000
 |-|-|-|
 | 音色 | 整体倾斜 EQ、临场感提升、低频切除、磁带饱和、谐波激励、瞬态塑形、动态去齿音、腔体共鸣 | 8 |
 | 动态 | 母线压缩、真峰值限制器、软削波、扩展/门限、并行压缩、三频段压缩、上行压缩、侧链闪避 | 8 |
-| 空间 | 中侧扩展、哈斯延迟、早期反射簇、算法房间混响、板式混响、对象声像、距离空气吸收、低频单声道锚定 | 8 |
+| 空间 | 中侧扩展、哈斯延迟、早期反射簇、算法房间混响、板式混响、对象声像、距离空气吸收、低频单声道锕定 | 8 |
 
 每个模块声明默认参数下的静态增益、峰均比影响、噪声底、延迟、非线性属性与单声道风险。预算器读的是这些算法事实，不是统一的 makeup 系数。
 
@@ -67,7 +67,7 @@ THD 最初直接用节目信号测量，得到 5702% 的荒谬读数。后来改
 
 听评只在验证通过后发生，代码层用 GateViolation 阻断绕过。评分采用五维：音色自然度、动态表现力、空间一致性、瑕疵抑制、制作可用性；同时记录 ABX 试验次数、正确数与备注。真实听评通过 --real-panel 导入 JSON，内置模拟面板只用于演示与 CI，并在报告与结论中标注“仅演示流程”。
 
-失败检查映射为参数动作：真峰值超限下压限制器天花板，底噪超标收湿声，单声道不通过减宽度并加低频锚定，失真超标把饱和驱动减半。每轮动作、前后指标与轮次都写入报告；改完必须重新测量，不能只改参数不复验。最多 3 轮，仍不达标则拒绝该候选。
+失败检查映射为参数动作：真峰值超限下压限制器天花板，底噪超标收湿声，单声道不通过减宽度并加低频锕定，失真超标把饱和驱动减半。每轮动作、前后指标与轮次都写入报告；改完必须重新测量，不能只改参数不复验。最多 3 轮，仍不达标则拒绝该候选。
 
 # 演示结果
 
@@ -145,3 +145,60 @@ GitHub 远端 `main` 最新提交 `f25ba8f`（文档镜像完成：12 篇飞书�
 - 可编辑源仍是仓库根目录 `README.md` 与 `docs/*.md`；飞书是同一内容的在线副本。
 - 飞书导出的图片是 `feishu.cn/file/...` 链接，能否显示取决于飞书权限；离线阅读以仓库原始 Markdown 为准。
 - 导入是“新建 docx”，不是原地更新已有 docx；本地文档大改后重新导入新版本，避免覆盖飞书侧的人工批注。
+
+# 12 v0.4：Roadmap 四项全部落地
+
+这一版把 README Roadmap 的四项从“计划”改成“可运行、可回归、可复现”，并且不改动原有的单链主流程：新能力以四个独立模块接入，旧的验证门、指纹绑定、听评协议全部沿用。判读顺序仍然是先信号与功能、后听感，任何一项没过就不进入听评。
+
+| Roadmap 项 | 实现载体 | 命令入口 | 文档 |
+|-|-|-|-|
+| 真实插件测量（VST3/AU） | plugin_host.py + pedalboard 可选宿主 | audiofx plugin status / measure | docs/PLUGIN_HOST.md |
+| 多轨 / 总线模板与 stem 并行链路 | project.py + 三套模板 | audiofx project templates / init / render | docs/PROJECTS.md |
+| 听评统计增强 | stats.py（BT + 双因素 ANOVA） | audiofx stats | docs/STATS.md |
+| DAW 工程互通 | daw.py（RPP / ALS + sidecar） | audiofx project export --format rpp\|als | docs/DAW_INTEROP.md |
+
+## 12.1 真实插件测量：没有宿主就报错，绝不编数字
+
+插件宿主走可选依赖：装 pedalboard（pip install -e ".[plugins]"）才能跑真实 VST3/AU。Linux 与 Windows 只列 VST3，macOS 才把 AU 一起列出来。宿主缺失、插件路径不存在、插件加载失败，统一抛 PluginHostUnavailable，CLI 输出 available=false 并给出安装提示，不会退回合成数据，也不会生成一份看起来很像真的测量报告。
+
+测量方法是“只听输出、反推输入”：用五组确定性探针把插件当黑盒测。程序噪声看过增益与峰均比变化，数字静默看底噪，单脉冲看延迟，1 kHz 正弦看 THD+N，两条互不相关的立体声看单声道折叠风险。测出来的增益、THD、延迟、底噪直接写回 ModuleSpec，后面的预检、余量预算、候选比较、ABX 复用同一套 native 路径，不会出现“插件测一套、链路算另一套”。
+
+明确不可测的边界：需要 GUI 初始化或账号授权的插件、依赖实时 MIDI 或外部时钟的插件、带自适应/机器学习状态且每次渲染不同的插件。采样率转换、lookahead、oversampling 会让标称增益与实测偏离，一律以实测为准。
+
+## 12.2 多轨 / 总线：逐轨、逐 send、逐总线各自预算
+
+单链验证升级为整首作品验证。数据模型是 Project 下挂 Track、Bus、ParallelSend，再加 master，JSON 往返稳定，导出与渲染都可重放。三套模板覆盖典型场景：podcast 是三轨（主持、嘉宾、音乐）加 voice / music 双总线；music 是鼓、贝斯、人声汇入单总线；parallel-vocal 是人声主链加一条并行饱和 send，并带 monobass 的空间轴补位。
+
+余量不再靠最后 limiter 一把压。逐轨按链路最大频段增益与非线性强度算预算并 trim，每条并行 send 单独预算，每个总线再预算一层，master 求和后做 −3 dBTP 闭环校准，最多四轮。声像用恒定功率 pan，避免推子位置一动就整体能量漂移。
+
+通过标准是可判定的：所有 stem 与 mix 有限；每级预算后峰值不超目标；master 真峰值 ≤ −3 dBTP；项目级 bypass 与 dry mix 的残差低于阈值；单声道折叠损失在容许范围内。THD 只在 master 链上用正弦探针测，结果标注 thd_scope="master"，不把总线上的非线性摊到单条轨道头上。一次 render 落盘 mix.wav、dry_mix.wav、stems/、project.json、report.md，stem 取的是“该轨链路之后”的信号，不是干声。
+
+## 12.3 听评统计：偏好强度与显著性一起看
+
+统计模块吃面板结构和长表两种输入，先把五维分数折叠成每人每候选均分；有第二因子（例如 condition）时保留条件维度，不能把条件效应折进平均分里。
+
+偏好模型用 Bradley–Terry，拟合走 MM / Zermelo 迭代而不是裸梯度下降，某个候选被全胜时也不溢出；胜场加 0.5 做半胜平滑，保证强度有限且对称；标准误由数值 Hessian 给出，再用听评人 bootstrap 算“排第一”的概率。方差分析用序贯 Type I，依次检验 candidate、第二因子、交互，输出 F、p 与偏 η²；没有第二因子时自动退化为单因素。
+
+这一轮修掉了三个会直接影响结论的真 bug：似然函数错写成 z 的线性差分而非 pairwise log-sigmoid，导致偏好强度方向可疑；平滑项漏了对称的半胜，导致强度在极端数据下发散、标准误掉到 0；分组键没带 condition，双因素被压成单因素、负方差与负 η² 没有钳制。修完后示例数据标准误回到 0.5–0.75 量级，双因素结构完整保留。
+
+判读规则固定下来：candidate 显著且交互不显著，结论可跨条件；交互显著就必须分条件报告；candidate 不显著时，不许拿平均分高低下结论，只能说“当前样本量下分辨不出”。
+
+## 12.4 DAW 互通：能写真标识就写，写不了放 sidecar
+
+Reaper 侧导出 .rpp：写 PROJNOTES 元信息，每条总线写成 folder track（ISBUS 1 1），子轨依次排进去，再用 folder 结束轨收口；stem 与 mix 作为音频 item 引用，每轨 NOTES 记录链路与 sends。Ableton 侧导出 .als：gzip XML 骨架，含 AudioTrack、ClipSlot、AudioClip、SourceFile、TrackGroup、Volume 与 MasterTrack 的 ReferenceFile。
+
+插件的 32 位 VST 标识无法凭空得到，所以不伪造 FXCHAIN、不写设备链——打开工程不会因为假插件 ID 报错。完整 FX 拓扑与参数写进同名 .audiofx.json sidecar，谁需要精确重建谁读它。Ableton 骨架结构正确、能被解析器回读，但 Live 可能要求“另存一次”后才完全可编辑，这条限制写在文档里，不假装完整。
+
+回读侧提供 parse_reaper 与 parse_ableton，用于回归测试和审计：导出的工程能被自己读回来，轨道数、item 数、总线层级与 sidecar 记录对得上。
+
+## 12.5 验证、演示与交付
+
+新增 19 项 roadmap 测试，全量 45 项通过。三套模板各跑一次 render，均 passed=True，真峰值 −3.00 dBTP，余量 3.0 dB。演示束在 docs/demo/music-project/：多轨报告、project.json、Reaper 工程、Ableton 工程、sidecar、统计结果、插件宿主状态；音频与 stems 体积大，按需用脚本本地生成，不进仓库。
+
+统计示例：candidate 的 F≈194.48、p≈0、偏 η²≈0.903；condition 的 p≈0.0013；交互 p=1.0，因此结论可跨条件，但要说明 condition 本身有主效应。偏好强度 2.673、标准误 0.749、第一名候选的 bootstrap 概率 1.0，属于“样本少但方向非常清楚”的形态。
+
+API 同步补齐：/api/project/templates、/api/project/run、/api/project/mix/{stamp}、/api/project/export/{rpp|als}、/api/stats、/api/plugin/status，均以 TestClient 冒烟验证。版本升到 0.4.0，新增可选依赖组 plugins。
+
+## 12.6 已知限制
+
+本机没有安装 pedalboard，也没有可用的插件样例，所以真实插件测量这一项只验证到“宿主缺失时明确失败”的分支，端到端的真实插件数字需要在装有插件的机器上复跑。Ableton 工程是骨架，可能需要在 Live 里重存。Reaper 的 FX 拓扑只存在于 sidecar，工程本身不含插件块。
