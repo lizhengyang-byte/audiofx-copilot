@@ -2,7 +2,7 @@
   "repo": "https://github.com/lizhengyang-byte/audiofx-copilot",
   "feishu_folder": "https://my.feishu.cn/drive/folder/Bp23fy4LplsRSxdKNaccNSgXnFc",
   "exported_at": "2026-11-28",
-  "source_revision": 15,
+  "source_revision": 17,
   "note": "Feishu docx exports, committed as GitHub mirror. Local Markdown under docs/ remains the editable source; re-export after editing Feishu.",
   "documents": [
     {
@@ -83,12 +83,11 @@
       "exported_file": "docs/feishu/11-demo-podcast-lowlatency.md"
     }
   ],
-  "folder_token": "Bp23fy4LplsRSxdKNaccNSgXnFc",
   "main_document": {
     "title": "AudioFX Copilot 音效链路 AI 辅助工具 · 项目文档",
     "token": "MpkMdSnU3oOLpBxYvsScAqbCnye",
     "url": "https://my.feishu.cn/docx/MpkMdSnU3oOLpBxYvsScAqbCnye",
     "exported_file": "docs/feishu/00-project-document.md",
-    "revision_id": 15
+    "revision_id": 17
   }
 }

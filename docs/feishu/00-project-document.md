@@ -116,60 +116,11 @@ ValidationReport 新增 chain_fingerprint，对节点顺序、模块 ID、参数
 
 真实面板现在会先校验：空面板、未知维度、评分超出 1–5、ABX 正确数大于试验次数都会直接报 ValueError，不再用默认 3.0 分悄悄补齐。模拟面板仍只用于演示与 CI，并强制标注。
 
-本轮远端提交为 544d617，GitHub 仓库与飞书文档已同步；后续如接入真实听评数据，只需替换 panel JSON，验证门与指纹机制不变。
+本轮远端提交为 f25ba8f，GitHub 仓库与飞书文档已同步；后续如接入真实听评数据，只需替换 panel JSON，验证门与指纹机制不变。
 
-附件：[audiofx-copilot 源码包（zip，180 KB，含 v0.2 优化）](https://my.feishu.cn/file/UnWtbSpK8oiFuvxSvJEclfsunDc)。GitHub 仓库是代码主副本，压缩包用于离线归档。
+附件：[audiofx-copilot 源码包（zip，213 KB，含 v0.3 优化）](https://my.feishu.cn/file/UnWtbSpK8oiFuvxSvJEclfsunDc)。GitHub 仓库是代码主副本，压缩包用于离线归档。
 
-# v0.3 真实开源目录：从“自编模块”到可追溯外部数据
-
-v0.3 解决的是“目录真实性”问题：项目仍然以 24 个参考 DSP 模块作为可渲染、可验证的闭环，但新增一层真实开源插件目录，让用户能看到外部生态里实际存在的插件、作者、音频 I/O 与插件自己声明的参数范围，而不是只看项目自己编的 24 个名字。
-
-## 为什么选 PiPedal
-
-对比了三个真实开源 JSON 源，只有 PiPedal 同时满足“真实、许可清晰、带参数范围”三个条件：
-
-| 来源 | 许可 | 是否采用 |
-|-|-|-|
-| VCV Rack Fundamental / plugin.json | GPL-3.0 | 不采用：只有模块名、描述、tags，没有参数范围与默认值，无法支撑参数设置。 |
-| BespokeSynth / module_documentation.json | GPL-3.0 | 不采用：234 个模块、32 个 audio effects，但 controls 只有名称与说明，没有 min/max/default。 |
-| PiPedal / uiplugins.json | MIT | 采用：75 个真实 LV2 插件，73 个带 controls，controls 含 min_value、max_value、default_value、is_logarithmic、integer_property。 |
-
-数据出处：[rerdavies/pipedal](https://github.com/rerdavies/pipedal)，路径 `vite/public/var/uiplugins.json`，默认分支 `main`，blob SHA `995335ba952892055437aacd7bb44e5c76bb7106`，抓取日期 2026-11-27，许可 MIT。
-
-## 仓库内 4 条样例，完整目录按需抓取
-
-完整 JSON 是 257 KB。为了不让仓库被一份可再生成的快照撑大，v0.3 采用“仓库带 4 条真实样例 + 脚本抓完整 75 条”的方式：
-
-- 仓库内 `audiofx_copilot/data/external/pipedal/sample.json` 是 4 条真实 PiPedal 条目：GxRat（音色）、GxCompressor（动态）、GxDelay-Stereo 与 GxReverb-Stereo（空间），共 5.8 KB，保留原始参数范围。
-- 运行 `python scripts/fetch_external_catalog.py` 会从 PiPedal 的 raw URL 抓取完整 75 条，写入 `uiplugins.json`，该文件已被 `.gitignore` 排除。
-- CLI 默认读样例；加 `--full` 读完整目录。API 默认返回样例；加 `full=true` 返回完整目录。
-
-```bash
-audiofx catalog
-audiofx catalog --axis spatial
-audiofx catalog --q compressor
-python scripts/fetch_external_catalog.py
-audiofx catalog --full
-audiofx catalog --axis timbre --json
-```
-
-归一化后的计数：样例 4 条（音色 1、动态 1、空间 2）；完整目录 75 条（音色 45、动态 7、空间 20、未分类 3，73 条带参数）。方向标签先看 `plugin_display_type`，再看名称/描述关键词，仍无法判断则标为未分类，不硬塞进三方向。
-
-## 只做发现，不冒充可渲染
-
-PiPedal 的 JSON 只描述插件元数据，不包含 DSP 实现、滤波器结构、非线性模型、延迟、噪声底与单声道风险。把这些字段猜出来再塞进 `ModuleSpec`，会让工具输出看似精确、实际编造的测量结果，直接破坏“先验证、后听评”的可信度。
-
-因此目录条目统一标记 `renderable=false`、`binding_required=true`。要进入链路，必须显式绑定一个可渲染的 DSP 后端，再重新做逐级余量预算、客观验证和听评。绑定之前，目录只用于发现模块、查看参数范围、挑选候选项。
-
-## 接入位置
-
-- 代码：`audiofx_copilot/external.py` 负责加载、校验、分类与样例/完整模式；`cli.py` 增加 `catalog` 命令；`api.py` 增加 `GET /api/catalog`；工作台增加“真实开源目录（样例）”入口。
-- 数据：`sample.json`、`SOURCE.json`、`LICENSE.txt` 随包发布；`pyproject.toml` 的 package-data 已包含 `data/external/pipedal/*`。
-- 文档：`docs/EXTERNAL_CATALOG.md` 记录来源、许可、归一化、绑定边界；`docs/API.md` 与 `docs/MODULES.md` 已同步。
-
-## 验证结果
-
-GitHub 远端 `main` 已更新到 `da5ce1e`（提交信息“test: assert sample catalog counts and metadata-only boundary”）。从 GitHub 重新下载源码包后运行完整测试：`26 passed`，覆盖真实样例加载、三方向覆盖、GxRat 参数范围保持、默认值越界拒绝、API 只返回元数据等。完整目录抓取脚本依赖网络，不进入离线测试。
+GitHub 远端 `main` 最新提交 `f25ba8f`（文档镜像完成：12 篇飞书导出稿已入仓）。v0.3 代码提交 `da5ce1e` 之后运行完整测试：`26 passed`，覆盖真实样例加载、三方向覆盖、GxRat 参数范围保持、默认值越界拒绝、API 只返回元数据等。完整目录抓取脚本依赖网络，不进入离线测试。
 
 仍保留的边界：真实听评目前仍是模拟数据，正式听感结论需要用户提供真实 panel JSON；目录条目在绑定 DSP 前不可渲染。下一步是把 VST3/LV2 离线渲染适配器接进来，让目录条目真正进入余量预算与验证门。
 
